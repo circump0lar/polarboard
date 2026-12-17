@@ -213,6 +213,16 @@
 .method public final c()Lycd;
     .locals 4
 
+    new-instance v0, Lcvw;
+
+    invoke-direct {v0}, Lcvw;-><init>()V
+
+    new-instance v1, Lybz;
+
+    invoke-direct {v1, v0}, Lybz;-><init>(Ljava/lang/Object;)V
+
+    return-object v1
+
     .line 1
     iget-object p0, p0, Lcom/google/android/libraries/inputmethod/dailyping/DailyPingWorker;->u:Lqhz;
 

@@ -54,6 +54,8 @@
 .method public final gb(Landroid/content/Context;Lqky;)V
     .locals 0
 
+    return-void
+
     .line 1
     const-string p1, "DailyPingModule.onCreate"
 
