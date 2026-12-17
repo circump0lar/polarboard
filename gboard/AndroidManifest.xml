@@ -67,12 +67,11 @@
     </queries>
     <permission android:knownCerts="@array/APKTOOL_RENAMED_0x7f030083" android:name="com.google.android.inputmethod.latin.pixelbundle.RECEIVER" android:protectionLevel="signature|knownSigner"/>
     <permission android:name="com.google.android.inputmethod.latin.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
-    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:backupAgent="com.google.android.libraries.inputmethod.backup.BackupAgent" android:crossProfile="true" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="false" android:gwpAsanMode="always" android:icon="@mipmap/ic_app" android:killAfterRestore="false" android:label="@string/ime_name" android:multiArch="false" android:name="com.google.android.apps.inputmethod.latin.HiltLatinApp" android:restoreAnyVersion="true" android:roundIcon="@mipmap/ic_app_round" android:supportsRtl="true" android:theme="@style/APKTOOL_RENAMED_0x7f150029" android:usesCleartextTraffic="false">
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:crossProfile="true" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="false" android:gwpAsanMode="always" android:icon="@mipmap/ic_app" android:label="@string/ime_name" android:multiArch="false" android:name="com.google.android.apps.inputmethod.latin.HiltLatinApp" android:roundIcon="@mipmap/ic_app_round" android:supportsRtl="true" android:theme="@style/APKTOOL_RENAMED_0x7f150029" android:usesCleartextTraffic="false">
         <property android:name="android.window.PROPERTY_ACTIVITY_EMBEDDING_SPLITS_ENABLED" android:value="true"/>
         <profileable android:shell="true"/>
         <uses-native-library android:name="libedgetpu_util.so" android:required="false"/>
         <uses-native-library android:name="libedgetpu_client.google.so" android:required="false"/>
-        <meta-data android:name="com.google.android.backup.api_key" android:value="AEdPqrEAAAAIl3fO6Spo7vqdonbORA0gOqfXPTnKWTdG6eHJNA"/>
         <meta-data android:name="com.google.android.partnersetup.RLZ_BOUNTY_ACCESS_POINT" android:value="y0,yg"/>
         <service android:directBootAware="true" android:exported="true" android:name="com.android.inputmethod.latin.LatinIME" android:permission="android.permission.BIND_INPUT_METHOD">
             <intent-filter>
@@ -198,7 +197,7 @@
             <meta-data android:name="android.accessibilityshortcut.target" android:resource="@xml/APKTOOL_RENAMED_0x7f170ecf"/>
         </activity>
         <provider android:authorities="com.google.android.inputmethod.latin.tracing" android:directBootAware="true" android:exported="false" android:initOrder="0x7fffffff" android:multiprocess="true" android:name="com.google.android.libraries.inputmethod.tracing.ColdStartupTraceContentProvider"/>
-        <provider android:authorities="com.google.android.inputmethod.latin.wdb" android:exported="true" android:name="com.google.android.libraries.inputmethod.webdebugbridge.WebDebugBridgeContentProvider"/>
+        <provider android:authorities="com.google.android.inputmethod.latin.wdb" android:exported="false" android:name="com.google.android.libraries.inputmethod.webdebugbridge.WebDebugBridgeContentProvider"/>
         <activity android:exported="false" android:name="com.google.android.libraries.inputmethod.workprofile.EmptyActivity" android:theme="@style/TransparentActivity"/>
         <activity android:exported="false" android:name="com.google.android.libraries.inputmethod.workprofile.TrampolineActivity" android:theme="@style/TransparentActivity"/>
         <receiver android:exported="false" android:name="com.google.android.libraries.inputmethod.workprofile.CanInteractAcrossProfilesBroadcastReceiver">
