@@ -58,6 +58,10 @@
 .method public final a(Landroid/content/Context;Lvcc;)Lycd;
     .locals 23
 
+    sget-object v0, Lybz;->a:Lycd;
+
+    return-object v0
+
     .line 1
     move-object/from16 v1, p0
 

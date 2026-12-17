@@ -21,6 +21,8 @@
 .method public final onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .locals 11
 
+    return-void
+
     .line 1
     const-string v1, "PrimesLifeboatReceiver"
 

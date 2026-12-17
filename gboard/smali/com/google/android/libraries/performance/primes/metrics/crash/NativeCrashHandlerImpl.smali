@@ -82,6 +82,8 @@
 .method public final declared-synchronized a(Luxh;)V
     .locals 3
 
+    return-void
+
     .line 1
     monitor-enter p0
 
