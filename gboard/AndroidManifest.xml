@@ -86,37 +86,6 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <service android:enabled="false" android:exported="false" android:name="com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService" android:process="">
-            <intent-filter>
-                <action android:name="com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService"/>
-            </intent-filter>
-            <meta-data android:name="com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.apps.search.assistant.device" android:resource="@raw/APKTOOL_RENAMED_0x7f130006"/>
-            <meta-data android:name="com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.auth_account_client" android:resource="@raw/APKTOOL_RENAMED_0x7f130007"/>
-            <meta-data android:name="com.google.android.gms.phenotype.registration.binarypb:com.google.android.gms.auth_account_client" android:resource="@raw/APKTOOL_RENAMED_0x7f130008"/>
-            <meta-data android:name="com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.learning" android:resource="@raw/APKTOOL_RENAMED_0x7f13000e"/>
-            <meta-data android:name="com.google.android.gms.phenotype.registration.binarypb:com.google.android.gms.learning" android:resource="@raw/APKTOOL_RENAMED_0x7f13000f"/>
-            <meta-data android:name="com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.clearcut_client" android:resource="@raw/APKTOOL_RENAMED_0x7f130009"/>
-            <meta-data android:name="com.google.android.gms.phenotype.registration.binarypb:com.google.android.gms.clearcut_client" android:resource="@raw/APKTOOL_RENAMED_0x7f13000a"/>
-            <meta-data android:name="com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.consentverifier" android:resource="@raw/APKTOOL_RENAMED_0x7f130035"/>
-            <meta-data android:name="com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.consentverifier" android:resource="@raw/APKTOOL_RENAMED_0x7f130036"/>
-            <meta-data android:name="com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms" android:resource="@raw/APKTOOL_RENAMED_0x7f13000d"/>
-            <meta-data android:name="com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.droidguardclient" android:resource="@raw/APKTOOL_RENAMED_0x7f13000b"/>
-            <meta-data android:name="com.google.android.gms.phenotype.registration.binarypb:com.google.android.gms.droidguardclient" android:resource="@raw/APKTOOL_RENAMED_0x7f13000c"/>
-            <meta-data android:name="com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.setupservices" android:resource="@raw/APKTOOL_RENAMED_0x7f130010"/>
-            <meta-data android:name="com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.usagereporting" android:resource="@raw/APKTOOL_RENAMED_0x7f130011"/>
-            <meta-data android:name="com.google.android.gms.phenotype.registration.binarypb:com.google.android.inputmethod.latin" android:resource="@raw/APKTOOL_RENAMED_0x7f130029"/>
-            <meta-data android:name="com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.performance.primes" android:resource="@raw/APKTOOL_RENAMED_0x7f130037"/>
-            <meta-data android:name="com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.performance.primes" android:resource="@raw/APKTOOL_RENAMED_0x7f130038"/>
-            <meta-data android:name="com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.surveys" android:resource="@raw/APKTOOL_RENAMED_0x7f130039"/>
-        </service>
-        <meta-data android:name="com.google.android.gms.phenotype.registration.xml:com.google.android.gms.auth_account_client" android:resource="@xml/APKTOOL_RENAMED_0x7f170005"/>
-        <meta-data android:name="com.google.android.gms.phenotype.registration.xml:com.google.android.gms.learning" android:resource="@xml/APKTOOL_RENAMED_0x7f170008"/>
-        <meta-data android:name="com.google.android.gms.phenotype.registration.xml:com.google.android.gms.clearcut_client" android:resource="@xml/APKTOOL_RENAMED_0x7f170006"/>
-        <meta-data android:name="com.google.android.gms.phenotype.registration.xml:com.google.android.libraries.consentverifier" android:resource="@xml/APKTOOL_RENAMED_0x7f17002c"/>
-        <meta-data android:name="com.google.android.gms.phenotype.registration.xml:com.google.android.gms.droidguardclient" android:resource="@xml/APKTOOL_RENAMED_0x7f170007"/>
-        <meta-data android:name="com.google.android.gms.phenotype.registration.xml:com.google.android.inputmethod.latin" android:resource="@xml/APKTOOL_RENAMED_0x7f170020"/>
-        <meta-data android:name="com.google.android.gms.phenotype.registration.xml:com.google.android.libraries.performance.primes" android:resource="@xml/APKTOOL_RENAMED_0x7f17002d"/>
-        <meta-data android:name="com.google.android.gms.phenotype.registration.xml:com.google.android.libraries.surveys" android:resource="@xml/APKTOOL_RENAMED_0x7f17002e"/>
         <receiver android:exported="false" android:name="com.google.android.apps.inputmethod.latin.core.ApkUpdatedReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
@@ -214,14 +183,6 @@
         <activity android:enabled="false" android:exported="false" android:launchMode="singleInstance" android:name="com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity" android:process=":playcore_missing_splits_activity" android:stateNotNeeded="true"/>
         <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <service android:enabled="true" android:exported="false" android:name="com.google.android.gms.learning.internal.training.InAppJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
-        <service android:exported="false" android:name="com.google.firebase.components.ComponentDiscoveryService">
-            <meta-data android:name="com.google.firebase.components:com.google.firebase.dynamiclinks.internal.FirebaseDynamicLinkRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
-        </service>
-        <receiver android:exported="true" android:name="com.google.android.libraries.appdoctor.AppDoctorReceiver" android:permission="com.google.android.gms.permission.INTERNAL_BROADCAST">
-            <intent-filter>
-                <action android:name="com.google.android.libraries.appdoctor.ACTION_TELE_DOCTOR_FIX"/>
-            </intent-filter>
-        </receiver>
         <receiver android:enabled="@bool/APKTOOL_RENAMED_0x7f0500bb" android:exported="@bool/APKTOOL_RENAMED_0x7f0500bb" android:name="com.google.android.libraries.inputmethod.accounts.checker.AccountsCapabilitiesChangedReceiver">
             <intent-filter>
                 <action android:name="com.google.android.gms.auth.ACCOUNT_CAPABILITIES_CHANGED"/>
@@ -256,7 +217,6 @@
                 <memory-budget android:maxMb="600"/>
             </process>
             <process android:process=":playcore_missing_splits_activity"/>
-            <process android:process=":primes_lifeboat"/>
         </processes>
         <activity android:clearTaskOnLaunch="true" android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTask" android:name="com.google.android.libraries.inputmethod.permissions.PermissionsActivity" android:taskAffinity="" android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar"/>
         <receiver android:exported="true" android:name="com.google.android.libraries.inputmethod.pixelbundle.PixelBundleBroadcastReceiver" android:permission="com.google.android.inputmethod.latin.pixelbundle.RECEIVER"/>
@@ -267,7 +227,6 @@
             </intent-filter>
             <meta-data android:name="android.accessibilityshortcut.target" android:resource="@xml/APKTOOL_RENAMED_0x7f170ecf"/>
         </activity>
-        <activity android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTask" android:name="com.google.android.libraries.inputmethod.survey.SurveyActivity" android:taskAffinity="" android:theme="@style/APKTOOL_RENAMED_0x7f150b56"/>
         <provider android:authorities="com.google.android.inputmethod.latin.tracing" android:directBootAware="true" android:exported="false" android:initOrder="0x7fffffff" android:multiprocess="true" android:name="com.google.android.libraries.inputmethod.tracing.ColdStartupTraceContentProvider"/>
         <service android:exported="false" android:label="LocalComputationResultHandlingService" android:name="com.google.android.libraries.inputmethod.trainingcache.localcomputation.LocalComputationResultHandlingService">
             <intent-filter>
@@ -296,24 +255,10 @@
             <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
             <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
         </service>
-        <receiver android:exported="false" android:name="com.google.android.libraries.performance.primes.transmitter.LifeboatReceiver" android:process=":primes_lifeboat"/>
-        <receiver android:directBootAware="false" android:exported="true" android:name="com.google.android.libraries.phenotype.client.stable.AccountRemovedBroadcastReceiver" android:process="">
-            <intent-filter>
-                <action android:name="android.accounts.action.ACCOUNT_REMOVED"/>
-            </intent-filter>
-        </receiver>
-        <receiver android:exported="true" android:name="com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver" android:permission="com.google.android.gms.permission.PHENOTYPE_UPDATE_BROADCAST" android:process="">
-            <intent-filter>
-                <action android:name="com.google.android.gms.phenotype.UPDATE"/>
-            </intent-filter>
-        </receiver>
         <activity android:exported="true" android:label="@string/preferences_license_title" android:name="com.google.android.libraries.social.licenses.LicenseMenuActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150b53"/>
         <activity android:exported="false" android:label="@string/preferences_license_title" android:name="com.google.android.libraries.social.licenses.LicenseActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150b53"/>
-        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize" android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTop" android:name="com.google.android.libraries.surveys.internal.view.SurveyActivity" android:process="@string/APKTOOL_RENAMED_0x7f1410cc" android:theme="@style/APKTOOL_RENAMED_0x7f1507cd" android:windowSoftInputMode="adjustResize">
-            <meta-data android:name="distractionOptimized" android:value="true"/>
-        </activity>
         <service android:enabled="false" android:exported="false" android:name="android.net.http.MetaDataHolder">
-            <meta-data android:name="android.net.http.EnableTelemetry" android:value="true"/>
+            <meta-data android:name="android.net.http.EnableTelemetry" android:value="false"/>
         </service>
         <service android:enabled="false" android:exported="false" android:name="androidx.camera.core.impl.MetadataHolderService">
             <meta-data android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER" android:value="androidx.camera.camera2.Camera2Config$DefaultProvider"/>
