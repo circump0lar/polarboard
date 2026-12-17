@@ -36,8 +36,6 @@
     <uses-permission android:name="android.permission.PERSONAL_CONTEXT_HOST_INSIGHT_SURFACE"/>
     <uses-permission android:name="com.google.android.apps.miphone.astrea.permission.RECEIVE_CONVERSATION_ID"/>
     <queries>
-        <package android:name="com.google.android.apps.inputmethod.datahound.app"/>
-        <package android:name="com.google.android.inputmethod.keyboarddevutils"/>
         <package android:name="com.google.android.as"/>
         <intent>
             <action android:name="android.view.InputMethod"/>
@@ -52,7 +50,6 @@
         <package android:name="com.google.android.apps.pixel.creativeassistant"/>
         <package android:name="com.google.android.googlequicksearchbox"/>
         <package android:name="com.google.android.apps.bard"/>
-        <package android:name="com.google.android.apps.internal.betterbug"/>
         <package android:name="com.google.android.marvin.talkback"/>
         <package android:name="com.google.android.accessibility.talkback"/>
         <package android:name="com.google.android.as.oss"/>
