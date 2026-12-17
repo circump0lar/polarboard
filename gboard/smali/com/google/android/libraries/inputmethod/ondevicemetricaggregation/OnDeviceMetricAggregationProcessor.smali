@@ -694,6 +694,8 @@
 .method public final a()V
     .locals 2
 
+    return-void
+
     .line 1
     invoke-static {}, Lqpp;->c()Lqpp;
 
@@ -994,6 +996,8 @@
 .method public final varargs f(Lqif;Lqil;JJ[Ljava/lang/Object;)V
     .locals 0
 
+    return-void
+
     .line 1
     iget-object p0, p0, Lcom/google/android/libraries/inputmethod/ondevicemetricaggregation/OnDeviceMetricAggregationProcessor;->e:Lqid;
 
@@ -1056,6 +1060,8 @@
 
 .method public final j(Lzif;)V
     .locals 20
+
+    return-void
 
     .line 1
     move-object/from16 v1, p0
