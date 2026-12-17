@@ -1044,6 +1044,10 @@
 .method public final e(Lqii;)Lqie;
     .locals 2
 
+    sget-object v0, Lqhs;->a:Lqie;
+
+    return-object v0
+
     .line 1
     invoke-direct {p0, p1}, Lqji;->B(Lqij;)Z
 
@@ -1181,6 +1185,8 @@
 .method public final varargs k(Lqif;[Ljava/lang/Object;)V
     .locals 3
 
+    return-void
+
     .line 1
     iget-object v0, p0, Lqji;->n:Lqjf;
 
@@ -1292,6 +1298,8 @@
 
 .method public final l(Lqje;)V
     .locals 23
+
+    return-void
 
     .line 1
     move-object/from16 v1, p0
@@ -1648,6 +1656,8 @@
 .method public final varargs n(Lqif;[Ljava/lang/Object;)V
     .locals 1
 
+    return-void
+
     .line 1
     iget-object v0, p0, Lqji;->k:Lqjk;
 
@@ -1667,6 +1677,8 @@
 
 .method public final varargs o(Lqif;Lqil;[Ljava/lang/Object;)V
     .locals 1
+
+    return-void
 
     .line 1
     sget-object v0, Lqim;->a:Lqim;
@@ -1735,6 +1747,8 @@
 .method public final p(Lqii;J)V
     .locals 0
 
+    return-void
+
     .line 1
     invoke-static {p2, p3}, Lj$/time/Duration;->ofMillis(J)Lj$/time/Duration;
 
@@ -1779,6 +1793,8 @@
 
 .method public final varargs q(Lqif;Lqil;[Ljava/lang/Object;)V
     .locals 10
+
+    return-void
 
     .line 1
     invoke-static {}, Lj$/time/Instant;->now()Lj$/time/Instant;
@@ -2248,6 +2264,8 @@
 .method public final t(Lqii;Lj$/time/Duration;)V
     .locals 4
 
+    return-void
+
     .line 1
     iget-object v0, p0, Lqji;->i:Lj$/util/concurrent/ConcurrentHashMap;
 
@@ -2348,6 +2366,8 @@
 
 .method public final u(Lqii;Lj$/time/Duration;)V
     .locals 6
+
+    return-void
 
     .line 1
     iget-object v0, p0, Lqji;->l:Ljava/util/List;
