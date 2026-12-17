@@ -34,7 +34,7 @@
     .line 4
     .line 5
     .line 6
-    invoke-virtual {p0}, Lnfq;->a()V
+    nop
 
     .line 7
     .line 8

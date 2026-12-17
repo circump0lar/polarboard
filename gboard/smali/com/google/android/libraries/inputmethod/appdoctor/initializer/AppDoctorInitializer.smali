@@ -25,7 +25,7 @@
     .locals 0
 
     .line 1
-    invoke-static {p1}, Lnfi;->a(Landroid/content/Context;)V
+    nop
 
     .line 2
     .line 3

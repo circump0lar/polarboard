@@ -50,7 +50,7 @@
     move-result-object p0
 
     .line 13
-    invoke-interface {p0}, Lpzz;->a()V
+    nop
     :try_end_0
     .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
 
