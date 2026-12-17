@@ -130,11 +130,6 @@
             </intent-filter>
         </activity>
         <activity android:exported="true" android:label="@string/APKTOOL_RENAMED_0x7f1416f2" android:name="com.google.android.apps.inputmethod.latin.stylus.StylusSettingsActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150454"/>
-        <service android:enabled="true" android:exported="false" android:name="com.google.android.gms.learning.internal.training.InAppTrainingService" android:process=":train">
-            <intent-filter>
-                <action android:name="com.google.android.gms.learning.training.START"/>
-            </intent-filter>
-        </service>
         <provider android:authorities="com.google.android.inputmethod.latin.clipboard_content" android:exported="false" android:name="com.google.android.apps.inputmethod.libs.clipboard.ClipboardContentProvider"/>
         <service android:exported="false" android:foregroundServiceType="shortService" android:name="com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService"/>
         <service android:exported="false" android:name="com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
@@ -157,32 +152,10 @@
         </provider>
         <activity android:configChanges="orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:exported="false" android:label="@string/theme_builder_title" android:name="com.google.android.apps.inputmethod.libs.theme.builder.ThemeBuilderActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150a41"/>
         <activity android:configChanges="orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:exported="false" android:label="@string/theme_editor_title" android:name="com.google.android.apps.inputmethod.libs.theme.builder.ThemeEditorActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150a41"/>
-        <service android:enabled="true" android:exported="false" android:name="com.google.android.apps.inputmethod.libs.trainingcache.examplestoreservice.ExampleStoreServiceMultiplexer" android:process=":train">
-            <intent-filter>
-                <action android:name="com.google.android.gms.learning.EXAMPLE_STORE"/>
-            </intent-filter>
-            <intent-filter android:priority="-100">
-                <action android:name="com.google.android.gms.learning.EXAMPLE_STORE_V2"/>
-                <data android:scheme="app"/>
-            </intent-filter>
-        </service>
-        <service android:enabled="true" android:exported="false" android:name="com.google.android.apps.inputmethod.libs.trainingcache.replaycache.precomputedfeature.speech.examplestoreservice.SpeechPrecomputedFeatureExampleStoreService">
-            <intent-filter android:priority="0">
-                <action android:name="com.google.android.gms.learning.EXAMPLE_STORE_V2"/>
-                <data android:host="*" android:pathPrefix="/speech_precomputed_feature_data" android:scheme="app"/>
-            </intent-filter>
-        </service>
-        <service android:enabled="true" android:exported="false" android:name="com.google.android.apps.inputmethod.libs.trainingcache.replaycache.sanitycheckeval.nwpp13n.examplestoreservice.NwpSanityCheckEvalExampleStoreService">
-            <intent-filter android:priority="0">
-                <action android:name="com.google.android.gms.learning.EXAMPLE_STORE_V2"/>
-                <data android:host="*" android:pathPrefix="/nwp_sanity_check_eval_data" android:scheme="app"/>
-            </intent-filter>
-        </service>
         <activity android:exported="false" android:name="com.google.android.apps.inputmethod.libs.universaldictation.utils.StartActivityForResult" android:theme="@style/Theme.AppCompat.Light.NoActionBar.Translucent"/>
         <activity android:exported="false" android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity" android:stateNotNeeded="true" android:theme="@style/APKTOOL_RENAMED_0x7f150b4b"/>
         <activity android:enabled="false" android:exported="false" android:launchMode="singleInstance" android:name="com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity" android:process=":playcore_missing_splits_activity" android:stateNotNeeded="true"/>
         <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
-        <service android:enabled="true" android:exported="false" android:name="com.google.android.gms.learning.internal.training.InAppJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <receiver android:enabled="@bool/APKTOOL_RENAMED_0x7f0500bb" android:exported="@bool/APKTOOL_RENAMED_0x7f0500bb" android:name="com.google.android.libraries.inputmethod.accounts.checker.AccountsCapabilitiesChangedReceiver">
             <intent-filter>
                 <action android:name="com.google.android.gms.auth.ACCOUNT_CAPABILITIES_CHANGED"/>
@@ -213,9 +186,6 @@
             <process>
                 <memory-budget android:maxMb="450"/>
             </process>
-            <process android:process=":train">
-                <memory-budget android:maxMb="600"/>
-            </process>
             <process android:process=":playcore_missing_splits_activity"/>
         </processes>
         <activity android:clearTaskOnLaunch="true" android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTask" android:name="com.google.android.libraries.inputmethod.permissions.PermissionsActivity" android:taskAffinity="" android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar"/>
@@ -228,18 +198,6 @@
             <meta-data android:name="android.accessibilityshortcut.target" android:resource="@xml/APKTOOL_RENAMED_0x7f170ecf"/>
         </activity>
         <provider android:authorities="com.google.android.inputmethod.latin.tracing" android:directBootAware="true" android:exported="false" android:initOrder="0x7fffffff" android:multiprocess="true" android:name="com.google.android.libraries.inputmethod.tracing.ColdStartupTraceContentProvider"/>
-        <service android:exported="false" android:label="LocalComputationResultHandlingService" android:name="com.google.android.libraries.inputmethod.trainingcache.localcomputation.LocalComputationResultHandlingService">
-            <intent-filter>
-                <action android:name="com.google.android.gms.learning.COMPUTATION_RESULT"/>
-                <data android:host="*" android:pathPattern="/NEBULAE_LC-.*" android:scheme="app"/>
-            </intent-filter>
-        </service>
-        <service android:exported="false" android:label="FederatedResultHandlingService" android:name="com.google.android.libraries.inputmethod.trainingcache.trainer.dynamictrainer.FederatedResultHandlingService">
-            <intent-filter>
-                <action android:name="com.google.android.gms.learning.COMPUTATION_RESULT"/>
-                <data android:host="*" android:pathPattern="/FEDERATED_.*" android:scheme="app"/>
-            </intent-filter>
-        </service>
         <provider android:authorities="com.google.android.inputmethod.latin.wdb" android:exported="true" android:name="com.google.android.libraries.inputmethod.webdebugbridge.WebDebugBridgeContentProvider"/>
         <activity android:exported="false" android:name="com.google.android.libraries.inputmethod.workprofile.EmptyActivity" android:theme="@style/TransparentActivity"/>
         <activity android:exported="false" android:name="com.google.android.libraries.inputmethod.workprofile.TrampolineActivity" android:theme="@style/TransparentActivity"/>
