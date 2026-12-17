@@ -177,13 +177,6 @@
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_provider_paths"/>
         </provider>
         <service android:directBootAware="false" android:enabled="@bool/APKTOOL_RENAMED_0x7f050008" android:exported="false" android:foregroundServiceType="shortService" android:name="androidx.work.impl.foreground.SystemForegroundService"/>
-        <memory-budget android:maxMb="1000000"/>
-        <processes>
-            <process>
-                <memory-budget android:maxMb="450"/>
-            </process>
-            <process android:process=":playcore_missing_splits_activity"/>
-        </processes>
         <activity android:clearTaskOnLaunch="true" android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTask" android:name="com.google.android.libraries.inputmethod.permissions.PermissionsActivity" android:taskAffinity="" android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar"/>
         <receiver android:exported="true" android:name="com.google.android.libraries.inputmethod.pixelbundle.PixelBundleBroadcastReceiver" android:permission="com.google.android.inputmethod.latin.pixelbundle.RECEIVER"/>
         <activity android:clearTaskOnLaunch="true" android:enabled="false" android:excludeFromRecents="true" android:exported="false" android:icon="@mipmap/APKTOOL_RENAMED_0x7f110004" android:label="@string/APKTOOL_RENAMED_0x7f140894" android:launchMode="singleTask" android:name="com.google.android.libraries.inputmethod.pksimulator.settings.PkSimulatorToggleActivity" android:showWhenLocked="true" android:theme="@style/APKTOOL_RENAMED_0x7f150b4a" android:windowSoftInputMode="stateUnchanged">
