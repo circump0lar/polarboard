@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/APKTOOL_RENAMED_0x7f080782" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:minHeight="56.0dp" android:paddingStart="16.0dp" android:paddingEnd="4.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textAppearance="?APKTOOL_RENAMED_0x7f0409d9" android:textColor="?APKTOOL_RENAMED_0x7f0404b9" android:id="@id/APKTOOL_RENAMED_0x7f0b2a3c" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingVertical="12.0dp" />
+    <ImageButton android:id="@id/APKTOOL_RENAMED_0x7f0b2a3a" android:background="?APKTOOL_RENAMED_0x7f040911" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/APKTOOL_RENAMED_0x7f080447" android:contentDescription="@string/APKTOOL_RENAMED_0x7f140c5c" />
+    <ImageButton android:id="@id/APKTOOL_RENAMED_0x7f0b2a39" android:background="?APKTOOL_RENAMED_0x7f040911" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/APKTOOL_RENAMED_0x7f08043c" android:contentDescription="@string/APKTOOL_RENAMED_0x7f140c5a" />
+</LinearLayout>

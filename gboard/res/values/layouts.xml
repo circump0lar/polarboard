@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <layout name="APKTOOL_RENAMED_0x7f0e0165">@layout/APKTOOL_RENAMED_0x7f0e0208</layout>
+    <layout name="APKTOOL_RENAMED_0x7f0e0166">@layout/APKTOOL_RENAMED_0x7f0e0209</layout>
+    <layout name="APKTOOL_RENAMED_0x7f0e079d">@layout/APKTOOL_RENAMED_0x7f0e055f</layout>
+    <layout name="APKTOOL_RENAMED_0x7f0e079e">@layout/APKTOOL_RENAMED_0x7f0e0560</layout>
+    <layout name="APKTOOL_RENAMED_0x7f0e079f">@layout/APKTOOL_RENAMED_0x7f0e0208</layout>
+    <layout name="APKTOOL_RENAMED_0x7f0e07a0">@layout/APKTOOL_RENAMED_0x7f0e0209</layout>
+</resources>

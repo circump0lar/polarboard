@@ -1,0 +1,6 @@
+.class public interface abstract Lgzg;
+.super Ljava/lang/Object;
+.source "PG"
+
+# interfaces
+.implements Lqkn;

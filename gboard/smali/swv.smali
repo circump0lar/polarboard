@@ -1,0 +1,33 @@
+.class public final Lswv;
+.super Ljava/lang/Object;
+.source "PG"
+
+
+# static fields
+.field public static final a:Lsot;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    .line 1
+    new-instance v0, Lsot;
+
+    .line 2
+    .line 3
+    const/16 v1, 0xd
+
+    .line 4
+    .line 5
+    invoke-direct {v0, v1}, Lsot;-><init>(I)V
+
+    .line 6
+    .line 7
+    .line 8
+    sput-object v0, Lswv;->a:Lsot;
+
+    .line 9
+    .line 10
+    return-void
+.end method

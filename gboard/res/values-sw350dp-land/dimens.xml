@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="APKTOOL_RENAMED_0x7f0703d0">34.0dp</dimen>
+    <dimen name="APKTOOL_RENAMED_0x7f0703d1">196.0dp</dimen>
+    <dimen name="APKTOOL_RENAMED_0x7f0703d2">200.0dp</dimen>
+    <dimen name="APKTOOL_RENAMED_0x7f070922">@dimen/APKTOOL_RENAMED_0x7f0703d0</dimen>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:theme="@style/APKTOOL_RENAMED_0x7f1509fe" android:tag=".bg_writing_tools_item" android:background="@drawable/APKTOOL_RENAMED_0x7f08035f" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="8.0dp" android:layout_marginStart="12.0dp" android:layout_marginEnd="12.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.apps.inputmethod.libs.jarvis.miscs.ColorfulScrollbarScrollView android:layout_gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" app:APKTOOL_RENAMED_0x7f04044f="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/APKTOOL_RENAMED_0x7f151193">
+            <ImageView android:id="@id/APKTOOL_RENAMED_0x7f0b045d" android:layout_marginBottom="24.0dp" android:src="@drawable/APKTOOL_RENAMED_0x7f080605" android:tint="?APKTOOL_RENAMED_0x7f0404c8" style="@style/APKTOOL_RENAMED_0x7f151190" />
+            <TextView android:textAppearance="?APKTOOL_RENAMED_0x7f040a0c" android:textSize="16.0dp" android:text="@string/APKTOOL_RENAMED_0x7f141719" android:lineHeight="24.0dp" style="@style/APKTOOL_RENAMED_0x7f150382" />
+            <TextView android:textAppearance="?APKTOOL_RENAMED_0x7f0409db" android:layout_marginTop="12.0dp" android:text="@string/APKTOOL_RENAMED_0x7f141718" style="@style/APKTOOL_RENAMED_0x7f150382" />
+        </LinearLayout>
+    </com.google.android.apps.inputmethod.libs.jarvis.miscs.ColorfulScrollbarScrollView>
+</FrameLayout>
