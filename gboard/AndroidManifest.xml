@@ -159,19 +159,13 @@
         </receiver>
         <activity android:excludeFromRecents="true" android:exported="false" android:name="com.google.android.libraries.inputmethod.activitytransition.KeyboardActivityResultTrampolineActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150a53"/>
         <provider android:authorities="com.google.android.inputmethod.latin.androidx-startup" android:directBootAware="true" android:exported="false" android:initOrder="0x7ffffffe" android:name="com.google.android.libraries.inputmethod.startup.MainProcessInitializationProvider">
-            <meta-data android:name="com.google.android.libraries.inputmethod.appdoctor.initializer.AppDoctorInitializer" android:value="androidx.startup"/>
-            <meta-data android:name="com.google.android.libraries.inputmethod.appstart.initializer.AppStartTrackerInitializer" android:value="androidx.startup"/>
             <meta-data android:name="com.google.android.libraries.inputmethod.flogger.initializer.FloggerInitializer" android:value="androidx.startup"/>
-            <meta-data android:name="com.google.android.libraries.inputmethod.lethe.initializer.CrashProtectorInitializer" android:value="androidx.startup"/>
-            <meta-data android:name="com.google.android.libraries.inputmethod.metrics.initializer.MetricsManagerInitializer" android:value="androidx.startup"/>
             <meta-data android:name="com.google.android.libraries.inputmethod.statusmonitors.initializer.DeviceStatusInitializer" android:value="androidx.startup"/>
-            <meta-data android:name="com.google.android.libraries.inputmethod.strictmode.initializer.StrictModeInitializer" android:value="androidx.startup"/>
             <meta-data android:name="com.google.android.libraries.inputmethod.userunlock.initializer.UserUnlockMonitorInitializer" android:value="androidx.startup"/>
         </provider>
         <activity android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density|fontScale" android:exported="false" android:label="BlankActivity" android:name="com.google.android.libraries.inputmethod.blankactivity.BlankActivity" android:theme="@android:style/Theme.Material.Light"/>
         <activity android:clearTaskOnLaunch="true" android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTask" android:name="com.google.android.libraries.inputmethod.companionwidget.accesspoint.PhysicalKeyboardShortcutsActivity" android:taskAffinity="" android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar"/>
         <activity android:exported="false" android:label="Feature Split Debug" android:name="com.google.android.libraries.inputmethod.featuresplit.debugactivity.FeatureSplitDebugActivity" android:theme="@style/DayNightTheme.NoActionBar"/>
-        <service android:exported="false" android:name="com.google.android.libraries.inputmethod.featuresplit.metrics.FeatureSplitMultiprocessMetricsService"/>
         <activity android:exported="false" android:name="com.google.android.libraries.inputmethod.featuresplit.ondemanddownload.ConfirmationActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <provider android:authorities="com.google.android.inputmethod.latin.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="com.google.android.libraries.inputmethod.fileprovider.CrashResistantFileProvider">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_provider_paths"/>
