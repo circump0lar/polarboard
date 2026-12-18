@@ -9,6 +9,7 @@ Version décompilée de Gboard 18.8.4.1022711984 (arm64-v8a), nettoyée de sa t�
 - Initialiseurs de télémétrie, service de métriques et permissions Google/AI inutiles retirés du manifeste.
 - Bibliothèque native de rapport de crash supprimée.
 - Code mort Phenotype/AppDoctor supprimé.
+- Package renommé en `com.noctyris.polarboard` (libellé « Polarboard ») pour cohabiter avec Gboard installé.
 
 ## Builds
 
@@ -17,29 +18,25 @@ Version décompilée de Gboard 18.8.4.1022711984 (arm64-v8a), nettoyée de sa t�
 
 L'APK est signé avec la clé fournie par les secrets Actions (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`).
 
-## Installation et mise à jour par-dessus Gboard
+## Installation et mise à jour
 
-L'APK est signé avec une clé différente de celle de Google. Android refuse donc la mise à jour par-dessus Gboard installé (erreur Obtainium « empreinte du certificat attendue != empreinte du certificat téléchargé »). Ce n'est pas contournable dans l'APK : il faut retirer Gboard existant avant d'installer celui-ci.
+L'APK est signé avec une clé différente de celle de Google. Android identifie une app par son nom de package, pas par son certificat : l'APK d'origine (`com.google.android.inputmethod.latin`) ne peut donc pas remplacer Gboard installé. Le package de cette version est renommé en `com.noctyris.polarboard` (libellé « Polarboard ») : il s'installe à côté de Gboard, sans désinstallation ni root.
 
 Empreinte SHA-256 du certificat de signature : `4e18ab08bbee1e428fdc8c794aab5475719e8a2b933069d4793ec0d845affe0f`
 
-### Sans root (ADB)
+### ADB
 
-1. Activer un autre clavier (pour ne pas rester sans clavier).
-2. Désinstaller Gboard pour l'utilisateur 0 :
+1. Installer l'APK :
    ```sh
-   adb shell pm uninstall --user 0 com.google.android.inputmethod.latin
+   adb install -r gboard-v18.8.4.2.apk
    ```
-3. Installer l'APK :
-   ```sh
-   adb install -r gboard-v18.8.4.1.apk
-   ```
-4. Réactiver Gboard comme clavier.
+2. Activer et choisir le clavier : Paramètres → Système → Langues et saisie → Clavier à l'écran → activer « Polarboard ».
 
-Les réglages Gboard existants sont perdus. Ensuite, Obtainium acceptera les mises à jour tant qu'elles sont signées avec la même clé.
+Gboard d'origine n'est pas modifié et reste utilisable. Les mises à jour suivantes s'installent par-dessus (ADB ou Obtainium) tant qu'elles sont signées avec la même clé `noctyris`.
 
-Si `pm uninstall --user 0` est refusé (application système protégée), il faut rooter l'appareil.
+### Désinstaller l'ancienne version (si déjà installée)
 
-### Avec root
-
-Remplacer l'APK Gboard système (par exemple avec un module Magisk systemless) ou désactiver la vérification des signatures (Core Patch) avant d'installer l'APK. Éviter la mise à jour Play Store de Gboard, qui restaurerait la version Google.
+Si une ancienne version `com.google.android.inputmethod.latin` a été installée (elle ne cohabitait pas avec Gboard), la désinstaller :
+```sh
+adb uninstall com.google.android.inputmethod.latin
+```
