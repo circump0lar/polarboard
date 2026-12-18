@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="37" android:compileSdkVersionCodename="DEV" coreApp="true" package="com.google.android.inputmethod.latin" platformBuildVersionCode="37" platformBuildVersionName="DEV">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="37" android:compileSdkVersionCodename="DEV" coreApp="true" package="com.noctyris.polarboard" platformBuildVersionCode="37" platformBuildVersionName="DEV">
     <original-package android:name="com.android.inputmethod.latin"/>
     <supports-screens android:anyDensity="true" android:largeScreens="true" android:normalScreens="true" android:smallScreens="true"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
@@ -51,9 +51,9 @@
             <action android:name="androidx.window.extensions.layout.EngagementModeService"/>
         </intent>
     </queries>
-    <permission android:knownCerts="@array/APKTOOL_RENAMED_0x7f030083" android:name="com.google.android.inputmethod.latin.pixelbundle.RECEIVER" android:protectionLevel="signature|knownSigner"/>
-    <permission android:name="com.google.android.inputmethod.latin.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
-    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:crossProfile="true" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="false" android:gwpAsanMode="always" android:icon="@mipmap/ic_app" android:label="@string/ime_name" android:multiArch="false" android:name="com.google.android.apps.inputmethod.latin.HiltLatinApp" android:roundIcon="@mipmap/ic_app_round" android:supportsRtl="true" android:theme="@style/APKTOOL_RENAMED_0x7f150029" android:usesCleartextTraffic="false">
+    <permission android:knownCerts="@array/APKTOOL_RENAMED_0x7f030083" android:name="com.noctyris.polarboard.pixelbundle.RECEIVER" android:protectionLevel="signature|knownSigner"/>
+    <permission android:name="com.noctyris.polarboard.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:crossProfile="true" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="false" android:gwpAsanMode="always" android:icon="@mipmap/ic_app" android:label="Polarboard" android:multiArch="false" android:name="com.google.android.apps.inputmethod.latin.HiltLatinApp" android:roundIcon="@mipmap/ic_app_round" android:supportsRtl="true" android:theme="@style/APKTOOL_RENAMED_0x7f150029" android:usesCleartextTraffic="false">
         <property android:name="android.window.PROPERTY_ACTIVITY_EMBEDDING_SPLITS_ENABLED" android:value="true"/>
         <profileable android:shell="true"/>
         <uses-native-library android:name="libedgetpu_util.so" android:required="false"/>
@@ -84,7 +84,7 @@
         </activity>
         <meta-data android:name="android.content.APP_RESTRICTIONS" android:resource="@xml/APKTOOL_RENAMED_0x7f170001"/>
         <activity android:configChanges="keyboard|keyboardHidden" android:exported="true" android:label="@string/APKTOOL_RENAMED_0x7f140cb4" android:name="com.google.android.apps.inputmethod.latin.preference.SettingsActivity" android:taskAffinity="com.google.android.apps.inputmethod.latin.preference.SettingsActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150454"/>
-        <provider android:authorities="com.google.android.inputmethod.latin" android:enabled="false" android:exported="true" android:grantUriPermissions="true" android:multiprocess="false" android:name="com.google.android.apps.inputmethod.latin.preference.SettingsSearchIndexablesProvider" android:permission="android.permission.READ_SEARCH_INDEXABLES">
+        <provider android:authorities="com.noctyris.polarboard" android:enabled="false" android:exported="true" android:grantUriPermissions="true" android:multiprocess="false" android:name="com.google.android.apps.inputmethod.latin.preference.SettingsSearchIndexablesProvider" android:permission="android.permission.READ_SEARCH_INDEXABLES">
             <intent-filter>
                 <action android:name="android.content.action.SEARCH_INDEXABLES_PROVIDER"/>
             </intent-filter>
@@ -115,7 +115,7 @@
             </intent-filter>
         </activity>
         <activity android:exported="true" android:label="@string/APKTOOL_RENAMED_0x7f1416f2" android:name="com.google.android.apps.inputmethod.latin.stylus.StylusSettingsActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150454"/>
-        <provider android:authorities="com.google.android.inputmethod.latin.clipboard_content" android:exported="false" android:name="com.google.android.apps.inputmethod.libs.clipboard.ClipboardContentProvider"/>
+        <provider android:authorities="com.noctyris.polarboard.clipboard_content" android:exported="false" android:name="com.google.android.apps.inputmethod.libs.clipboard.ClipboardContentProvider"/>
         <service android:exported="false" android:foregroundServiceType="shortService" android:name="com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService"/>
         <service android:exported="false" android:name="com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <receiver android:exported="true" android:name="com.google.android.apps.inputmethod.libs.kcm.InputDeviceReceiver">
@@ -124,7 +124,7 @@
             </intent-filter>
             <meta-data android:name="android.hardware.input.metadata.KEYBOARD_LAYOUTS" android:resource="@xml/APKTOOL_RENAMED_0x7f170834"/>
         </receiver>
-        <provider android:authorities="com.google.android.inputmethod.latin.inputactionprovider" android:exported="false" android:grantUriPermissions="true" android:name="com.google.android.apps.inputmethod.libs.keyhound.InputActionFileProvider">
+        <provider android:authorities="com.noctyris.polarboard.inputactionprovider" android:exported="false" android:grantUriPermissions="true" android:name="com.google.android.apps.inputmethod.libs.keyhound.InputActionFileProvider">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/input_action_path"/>
         </provider>
         <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
@@ -132,7 +132,7 @@
         <activity android:exported="false" android:name="com.google.android.apps.inputmethod.libs.search.sticker.StickerPacksManagementActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150789"/>
         <activity android:configChanges="orientation|screenSize" android:exported="false" android:name="com.google.android.apps.inputmethod.libs.swissarmyknife.DecoderStateReportActivity" android:theme="@style/APKTOOL_RENAMED_0x7f15024f"/>
         <activity android:configChanges="orientation|screenSize" android:excludeFromRecents="true" android:exported="false" android:name="com.google.android.apps.inputmethod.libs.swissarmyknife.QualityBugReportActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150538" android:windowSoftInputMode="stateHidden|adjustResize" preprocess_flags="[swissarmyknife]"/>
-        <provider android:authorities="com.google.android.inputmethod.latin.swissarmyknifefileprovider" android:exported="false" android:grantUriPermissions="true" android:name="com.google.android.apps.inputmethod.libs.swissarmyknife.CrashResistantSwissArmyKnifeFileProvider">
+        <provider android:authorities="com.noctyris.polarboard.swissarmyknifefileprovider" android:exported="false" android:grantUriPermissions="true" android:name="com.google.android.apps.inputmethod.libs.swissarmyknife.CrashResistantSwissArmyKnifeFileProvider">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/sak_file_provider_paths"/>
         </provider>
         <activity android:configChanges="orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:exported="false" android:label="@string/theme_builder_title" android:name="com.google.android.apps.inputmethod.libs.theme.builder.ThemeBuilderActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150a41"/>
@@ -147,7 +147,7 @@
             </intent-filter>
         </receiver>
         <activity android:excludeFromRecents="true" android:exported="false" android:name="com.google.android.libraries.inputmethod.activitytransition.KeyboardActivityResultTrampolineActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150a53"/>
-        <provider android:authorities="com.google.android.inputmethod.latin.androidx-startup" android:directBootAware="true" android:exported="false" android:initOrder="0x7ffffffe" android:name="com.google.android.libraries.inputmethod.startup.MainProcessInitializationProvider">
+        <provider android:authorities="com.noctyris.polarboard.androidx-startup" android:directBootAware="true" android:exported="false" android:initOrder="0x7ffffffe" android:name="com.google.android.libraries.inputmethod.startup.MainProcessInitializationProvider">
             <meta-data android:name="com.google.android.libraries.inputmethod.flogger.initializer.FloggerInitializer" android:value="androidx.startup"/>
             <meta-data android:name="com.google.android.libraries.inputmethod.statusmonitors.initializer.DeviceStatusInitializer" android:value="androidx.startup"/>
             <meta-data android:name="com.google.android.libraries.inputmethod.userunlock.initializer.UserUnlockMonitorInitializer" android:value="androidx.startup"/>
@@ -156,12 +156,12 @@
         <activity android:clearTaskOnLaunch="true" android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTask" android:name="com.google.android.libraries.inputmethod.companionwidget.accesspoint.PhysicalKeyboardShortcutsActivity" android:taskAffinity="" android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar"/>
         <activity android:exported="false" android:label="Feature Split Debug" android:name="com.google.android.libraries.inputmethod.featuresplit.debugactivity.FeatureSplitDebugActivity" android:theme="@style/DayNightTheme.NoActionBar"/>
         <activity android:exported="false" android:name="com.google.android.libraries.inputmethod.featuresplit.ondemanddownload.ConfirmationActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
-        <provider android:authorities="com.google.android.inputmethod.latin.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="com.google.android.libraries.inputmethod.fileprovider.CrashResistantFileProvider">
+        <provider android:authorities="com.noctyris.polarboard.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="com.google.android.libraries.inputmethod.fileprovider.CrashResistantFileProvider">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_provider_paths"/>
         </provider>
         <service android:directBootAware="false" android:enabled="@bool/APKTOOL_RENAMED_0x7f050008" android:exported="false" android:foregroundServiceType="shortService" android:name="androidx.work.impl.foreground.SystemForegroundService"/>
         <activity android:clearTaskOnLaunch="true" android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTask" android:name="com.google.android.libraries.inputmethod.permissions.PermissionsActivity" android:taskAffinity="" android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar"/>
-        <receiver android:exported="true" android:name="com.google.android.libraries.inputmethod.pixelbundle.PixelBundleBroadcastReceiver" android:permission="com.google.android.inputmethod.latin.pixelbundle.RECEIVER"/>
+        <receiver android:exported="true" android:name="com.google.android.libraries.inputmethod.pixelbundle.PixelBundleBroadcastReceiver" android:permission="com.noctyris.polarboard.pixelbundle.RECEIVER"/>
         <activity android:clearTaskOnLaunch="true" android:enabled="false" android:excludeFromRecents="true" android:exported="false" android:icon="@mipmap/APKTOOL_RENAMED_0x7f110004" android:label="@string/APKTOOL_RENAMED_0x7f140894" android:launchMode="singleTask" android:name="com.google.android.libraries.inputmethod.pksimulator.settings.PkSimulatorToggleActivity" android:showWhenLocked="true" android:theme="@style/APKTOOL_RENAMED_0x7f150b4a" android:windowSoftInputMode="stateUnchanged">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -169,8 +169,8 @@
             </intent-filter>
             <meta-data android:name="android.accessibilityshortcut.target" android:resource="@xml/APKTOOL_RENAMED_0x7f170ecf"/>
         </activity>
-        <provider android:authorities="com.google.android.inputmethod.latin.tracing" android:directBootAware="true" android:exported="false" android:initOrder="0x7fffffff" android:multiprocess="true" android:name="com.google.android.libraries.inputmethod.tracing.ColdStartupTraceContentProvider"/>
-        <provider android:authorities="com.google.android.inputmethod.latin.wdb" android:exported="false" android:name="com.google.android.libraries.inputmethod.webdebugbridge.WebDebugBridgeContentProvider"/>
+        <provider android:authorities="com.noctyris.polarboard.tracing" android:directBootAware="true" android:exported="false" android:initOrder="0x7fffffff" android:multiprocess="true" android:name="com.google.android.libraries.inputmethod.tracing.ColdStartupTraceContentProvider"/>
+        <provider android:authorities="com.noctyris.polarboard.wdb" android:exported="false" android:name="com.google.android.libraries.inputmethod.webdebugbridge.WebDebugBridgeContentProvider"/>
         <activity android:exported="false" android:name="com.google.android.libraries.inputmethod.workprofile.EmptyActivity" android:theme="@style/TransparentActivity"/>
         <activity android:exported="false" android:name="com.google.android.libraries.inputmethod.workprofile.TrampolineActivity" android:theme="@style/TransparentActivity"/>
         <receiver android:exported="false" android:name="com.google.android.libraries.inputmethod.workprofile.CanInteractAcrossProfilesBroadcastReceiver">
@@ -179,7 +179,7 @@
             </intent-filter>
         </receiver>
         <service android:exported="false" android:name="com.google.android.enterprise.connectedapps.CrossProfileConnector_Service"/>
-        <provider android:authorities="com.google.android.inputmethod.latin.mlkitinitprovider" android:exported="false" android:initOrder="99" android:name="com.google.mlkit.common.internal.MlKitInitProvider"/>
+        <provider android:authorities="com.noctyris.polarboard.mlkitinitprovider" android:exported="false" android:initOrder="99" android:name="com.google.mlkit.common.internal.MlKitInitProvider"/>
         <service android:directBootAware="true" android:exported="false" android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService">
             <meta-data android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
             <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>

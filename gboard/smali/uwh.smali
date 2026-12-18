@@ -189,7 +189,7 @@
 
     .line 50
     .line 51
-    const-string v24, "com.google.android.inputmethod.latin"
+    const-string v24, "com.noctyris.polarboard"
 
     .line 52
     .line 53
