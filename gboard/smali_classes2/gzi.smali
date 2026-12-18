@@ -64,7 +64,7 @@
 
     .line 6
     .line 7
-    const-string v3, "com.google.android.inputmethod.latin.WRITING_HELPER"
+    const-string v3, "com.noctyris.polarboard.WRITING_HELPER"
 
     .line 8
     .line 9

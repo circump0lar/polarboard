@@ -76,7 +76,7 @@
     const/4 v0, 0x1
 
     .line 8
-    const-string v1, "com.google.android.inputmethod.latin.SIGN_BOARD"
+    const-string v1, "com.noctyris.polarboard.SIGN_BOARD"
 
     .line 9
     .line 10
@@ -185,7 +185,7 @@
     move-result-object p0
 
     .line 26
-    const-string v1, "com.google.android.inputmethod.latin.SIGN_BOARD"
+    const-string v1, "com.noctyris.polarboard.SIGN_BOARD"
 
     .line 27
     .line 28

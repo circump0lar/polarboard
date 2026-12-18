@@ -164,7 +164,7 @@
     move-result-object v10
 
     .line 31
-    const-string v0, "com.google.android.inputmethod.latin."
+    const-string v0, "com.noctyris.polarboard."
 
     .line 32
     .line 33

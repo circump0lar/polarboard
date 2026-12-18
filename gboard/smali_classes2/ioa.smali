@@ -601,7 +601,7 @@
 
     .line 26
     .line 27
-    const-string v1, "com.google.android.inputmethod.latin"
+    const-string v1, "com.noctyris.polarboard"
 
     .line 28
     .line 29

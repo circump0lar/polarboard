@@ -474,7 +474,7 @@
 
     .line 212
     .line 213
-    const-string v4, "com.google.android.inputmethod.latin%"
+    const-string v4, "com.noctyris.polarboard%"
 
     .line 214
     .line 215

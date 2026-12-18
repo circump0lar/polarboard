@@ -156,7 +156,7 @@
 
     .line 56
     .line 57
-    const-string p1, "com.google.android.inputmethod.latin.RATE_US"
+    const-string p1, "com.noctyris.polarboard.RATE_US"
 
     .line 58
     .line 59

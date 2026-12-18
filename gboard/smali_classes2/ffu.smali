@@ -21,7 +21,7 @@
 
     .line 5
     .line 6
-    const-string p1, "com.google.android.inputmethod.latin.SIGN_BOARD"
+    const-string p1, "com.noctyris.polarboard.SIGN_BOARD"
 
     .line 7
     .line 8

@@ -217,7 +217,7 @@
 
     .line 22
     .line 23
-    const-string v1, "com.google.android.inputmethod.latin.WRITING_HELPER"
+    const-string v1, "com.noctyris.polarboard.WRITING_HELPER"
 
     .line 24
     .line 25

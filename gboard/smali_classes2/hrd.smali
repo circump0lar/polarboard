@@ -1646,7 +1646,7 @@
 
     .line 800
     .line 801
-    const-string v5, "com.google.android.inputmethod.latin.WRITING_HELPER"
+    const-string v5, "com.noctyris.polarboard.WRITING_HELPER"
 
     .line 802
     .line 803

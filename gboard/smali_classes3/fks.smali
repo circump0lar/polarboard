@@ -1250,7 +1250,7 @@
 
     .line 97
     :cond_5
-    const-string v7, "com.google.android.inputmethod.latin.dev"
+    const-string v7, "com.noctyris.polarboard"
 
     .line 98
     :goto_3

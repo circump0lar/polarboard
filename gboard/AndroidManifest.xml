@@ -100,7 +100,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:host="deeplink.com.google.android.inputmethod.latin" android:scheme="https"/>
+                <data android:host="deeplink.com.noctyris.polarboard" android:scheme="https"/>
             </intent-filter>
         </activity>
         <service android:exported="true" android:label="@string/APKTOOL_RENAMED_0x7f140d7c" android:name="com.android.inputmethod.latin.spellcheck.AndroidSpellCheckerService" android:permission="android.permission.BIND_TEXT_SERVICE">

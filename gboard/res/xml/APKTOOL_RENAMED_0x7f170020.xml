@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phenotype-registrations>
     <phenotype-registration>
-        <configuration-package>com.google.android.inputmethod.latin</configuration-package>
+        <configuration-package>com.noctyris.polarboard</configuration-package>
         <log-sources>
             <log-source>ANDROID_IME_ANDROID_PRIMES</log-source>
             <log-source>BRELLA</log-source>

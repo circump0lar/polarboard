@@ -4659,7 +4659,7 @@
 
     .line 180
     .line 181
-    const-string v6, "com.google.android.inputmethod.latin%"
+    const-string v6, "com.noctyris.polarboard%"
 
     .line 182
     .line 183
@@ -4905,7 +4905,7 @@
 
     .line 306
     .line 307
-    const-string v11, "com.google.android.inputmethod.latin"
+    const-string v11, "com.noctyris.polarboard"
 
     .line 308
     .line 309

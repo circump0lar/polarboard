@@ -12,7 +12,7 @@
 
 .field public static final SIGNBOARDP26MODULENAME:Ljava/lang/String; = "signboard_p26"
 
-.field public static final STATICMENDELPACKAGENAME:Ljava/lang/String; = "com.google.android.inputmethod.latin"
+.field public static final STATICMENDELPACKAGENAME:Ljava/lang/String; = "com.noctyris.polarboard"
 
 
 # direct methods

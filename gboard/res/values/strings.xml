@@ -607,7 +607,7 @@ Your feedback will be sent to Google and may be reviewed by human reviewers to i
     <string name="APKTOOL_RENAMED_0x7f140288">set default keyboard height to 52 mm</string>
     <string name="APKTOOL_RENAMED_0x7f140289">keyboard_height_52_mm</string>
     <string name="APKTOOL_RENAMED_0x7f14028b">Default query</string>
-    <string name="default_web_client_id">917133497490-p6duk8r3bfvipihm31k4m9tdfd220qqh.apps.googleusercontent.com</string>
+    <string name="default_web_client_id"></string>
     <string name="APKTOOL_RENAMED_0x7f14028d">Delete this search from your history?</string>
     <string name="APKTOOL_RENAMED_0x7f14028e">Switch to fullscreen handwriting</string>
     <string name="APKTOOL_RENAMED_0x7f14028f">Switch to half screen handwriting</string>
@@ -909,7 +909,7 @@ Toggle off = Autocorrect suggestions are shown on the toolbar"</string>
     <string name="APKTOOL_RENAMED_0x7f1403cd">Thank you for helping us improve Gboard!</string>
     <string name="APKTOOL_RENAMED_0x7f1403ce">Feedback</string>
     <string name="APKTOOL_RENAMED_0x7f1403cf">Please describe the problem before proceeding</string>
-    <string name="firebase_database_url">https://com-gboard-1132.firebaseio.com</string>
+    <string name="firebase_database_url"></string>
     <string name="APKTOOL_RENAMED_0x7f1403d1">Select &lt;b>%s&lt;/b> in your Language &amp;amp; input settings</string>
     <string name="APKTOOL_RENAMED_0x7f1403d2">ENABLE IN SETTINGS</string>
     <string name="APKTOOL_RENAMED_0x7f1403d3">Setup Wizard</string>
@@ -997,8 +997,8 @@ Please wait a while and then try again."</string>
     <string name="APKTOOL_RENAMED_0x7f140428">Want to share with others?</string>
     <string name="APKTOOL_RENAMED_0x7f140429">Enable the languages that were shared with you in Gboard:</string>
     <string name="APKTOOL_RENAMED_0x7f14042a">You are not connected to the internet</string>
-    <string name="APKTOOL_RENAMED_0x7f14042b">market://details?id=com.google.android.inputmethod.latin</string>
-    <string name="APKTOOL_RENAMED_0x7f14042c">http://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin</string>
+    <string name="APKTOOL_RENAMED_0x7f14042b">https://github.com/circump0lar/polarboard</string>
+    <string name="APKTOOL_RENAMED_0x7f14042c">https://github.com/circump0lar/polarboard</string>
     <string name="APKTOOL_RENAMED_0x7f14042d">"Something's gone wrong.
 Please wait a moment and then try again."</string>
     <string name="APKTOOL_RENAMED_0x7f14042e">Rich Symbols</string>
@@ -1019,7 +1019,7 @@ Please wait a moment and then try again."</string>
     <string name="APKTOOL_RENAMED_0x7f14043d">Stickers</string>
     <string name="APKTOOL_RENAMED_0x7f14043e">Sticker Pack</string>
     <string name="APKTOOL_RENAMED_0x7f14043f">Search for Sticker</string>
-    <string name="gcm_defaultSenderId">917133497490</string>
+    <string name="gcm_defaultSenderId"></string>
     <string name="APKTOOL_RENAMED_0x7f140441">%1$s replaced %2$s</string>
     <string name="APKTOOL_RENAMED_0x7f140442">%1$s is selected</string>
     <string name="APKTOOL_RENAMED_0x7f140443">G H I</string>
@@ -1050,11 +1050,11 @@ Please wait a moment and then try again."</string>
     <string name="APKTOOL_RENAMED_0x7f140463">cubic-bezier(0.4, 0, 0.2, 1)</string>
     <string name="APKTOOL_RENAMED_0x7f140464">Go</string>
     <string name="google_api_key"></string>
-    <string name="google_app_id">1:917133497490:android:439bf8f355424942</string>
+    <string name="google_app_id"></string>
     <string name="google_crash_reporting_api_key"></string>
     <string name="APKTOOL_RENAMED_0x7f140468">google logo key</string>
     <string name="APKTOOL_RENAMED_0x7f140469">google logo key enabled</string>
-    <string name="google_storage_bucket">gboard-1132.google.com.a.appspot.com</string>
+    <string name="google_storage_bucket"></string>
     <string name="APKTOOL_RENAMED_0x7f14046b">Handwrite here!</string>
     <string name="APKTOOL_RENAMED_0x7f14046c">Waiting for the handwriting support to download...</string>
     <string name="APKTOOL_RENAMED_0x7f14046d">Handwriting area</string>
@@ -2482,7 +2482,7 @@ Gboard needs a bit more time to learn your writing style. Keep typing and check 
     <string name="primes_marker">PrImEs</string>
     <string name="APKTOOL_RENAMED_0x7f140ace">https://www.google.com/policies/privacy/</string>
     <string name="APKTOOL_RENAMED_0x7f140acf">pixel_bundle_backup_theme</string>
-    <string name="project_id">google.com:gboard-1132</string>
+    <string name="project_id"></string>
     <string name="APKTOOL_RENAMED_0x7f140ad1">Use the writing tools shortcut to improve your text easily</string>
     <string name="APKTOOL_RENAMED_0x7f140ad2">Proofread is not supported, please switch to on-screen keyboard.</string>
     <string name="APKTOOL_RENAMED_0x7f140ad3">12 keys (QWERTY on landscape)</string>
