@@ -2942,7 +2942,7 @@
 
     .line 1386
     .line 1387
-    invoke-static {v0, v1}, Lcom/google/android/libraries/appdoctor/AppDoctorReceiver;->a(Lycd;Landroid/content/BroadcastReceiver$PendingResult;)V
+    invoke-virtual {v1}, Landroid/content/BroadcastReceiver$PendingResult;->finish()V
 
     .line 1388
     .line 1389
