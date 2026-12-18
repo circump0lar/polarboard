@@ -315,7 +315,7 @@
 
     .line 123
     .line 124
-    const-string v4, "-"
+    const-string v4, "*"
 
     .line 125
     .line 126
@@ -335,7 +335,9 @@
 
     .line 133
     .line 134
-    invoke-static {v0, v1}, Lomm;->a(Ljava/lang/String;Z)Lomj;
+    const/4 v2, 0x1
+
+    invoke-static {v0, v2}, Lomm;->a(Ljava/lang/String;Z)Lomj;
 
     .line 135
     .line 136
@@ -351,7 +353,9 @@
 
     .line 141
     .line 142
-    invoke-static {v0, v1}, Lomm;->a(Ljava/lang/String;Z)Lomj;
+    const/4 v2, 0x1
+
+    invoke-static {v0, v2}, Lomm;->a(Ljava/lang/String;Z)Lomj;
 
     .line 143
     .line 144

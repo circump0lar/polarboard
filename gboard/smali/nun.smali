@@ -58,26 +58,36 @@
 
     .line 8
     .line 9
-    const-string v0, "emoji_kitchen_mdd_data_file_group"
+    const-string v0, "ChJlbW9qaV9raXRjaGVuX2RhdGES3wESY2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2FuZHJvaWQva2V5Ym9hcmQvbW9kZWxwYWNrL2Vtb2ppX2tpdGNoZW4vMjAyNjA4MjExNi9rZXl3b3JkX2FsbG93bGlzdHMuemxpYiCXRSooOTAyMzA2ZGVmMjlkODZkNGVmYzRjYWVlNjUwN2Y1YWI3OTllYzNlODoVa2V5d29yZF9hbGxvd2xpc3RzLnBiWgQKAgoAcigyNWNkZjA3NjUxYWE5ZGNiYWI4NGY3MjgxNmExZWNkYTI0NDllYzM4eACAAZscEs8BEltodHRwczovL3d3dy5nc3RhdGljLmNvbS9hbmRyb2lkL2tleWJvYXJkL21vZGVscGFjay9lbW9qaV9raXRjaGVuLzIwMjYwODIxMTYvZWtfbWFwcGluZy56bGliIJZGKig0NGIzZTIxYjU3NDQzNjJiNjM2NGY5ZDRmYzZmNjlhZjI4NGMyNjY3Og1la19tYXBwaW5nLnBiWgQKAgoAcigwMWRkZTFmOWE5NmM1YTY0ZTIxODA1MWYwYjZhYmEyNTlkMjMwNDVleACAAdoZEs0BEltodHRwczovL3d3dy5nc3RhdGljLmNvbS9hbmRyb2lkL2tleWJvYXJkL21vZGVscGFjay9lbW9qaV9raXRjaGVuLzIwMjYwODIxMTYvZWtfZGJfaW5mby56bGliIAgqKDFhNmU3OWY4MTE3M2M4YTA3N2U3N2U0MTk5NDk1YzE0OWZjN2JhNWY6DWVrX2RiX2luZm8ucGJaBAoCCgByKDU3NGRhYTYwYzZhNTAyMjU3NWFiNWEzZmE2OTFiMmE2YTRhODFjNmV4AIABEBKvARJeaHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vYW5kcm9pZC9rZXlib2FyZC9tb2RlbHBhY2svZW1vamlfa2l0Y2hlbi8yMDI2MDgyMTE2L2Vtb2ppX2tpdGNoZW4uemxpYiCAgP8FKig5YzRiZjA3NzQzMDliZDhhZGY3NjhhNDYzZTkxMDg1ZTZiNzJhNmIwOhBlbW9qaV9raXRjaGVuLmRiYgQKAgoAeACAAYLD5gEYgMYKUMSejsYH"
 
-    .line 10
-    .line 11
-    sget-object v1, Ltwx;->a:Ltwx;
+    const/4 v1, 0x0
 
-    .line 12
-    .line 13
-    invoke-static {v0, v1}, Lomm;->h(Ljava/lang/String;Laayk;)Lonc;
+    invoke-static {v0, v1}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
 
-    .line 14
-    .line 15
-    .line 16
     move-result-object v0
 
-    .line 17
+    sget-object v1, Ltwx;->a:Ltwx;
+
+    check-cast v1, Laayk;
+
+    invoke-interface {v1}, Laayk;->I()Laayq;
+
+    move-result-object v1
+
+    invoke-interface {v1, v0}, Laayq;->f([B)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ltwx;
+
+    const-string v1, "emoji_kitchen_mdd_data_file_group"
+
+    invoke-static {v1, v0}, Lomm;->h(Ljava/lang/String;Laayk;)Lonc;
+
+    move-result-object v0
+
     sput-object v0, Lnun;->b:Lonc;
 
-    .line 18
-    .line 19
     return-void
 .end method
 

@@ -48,7 +48,7 @@
 
     .line 12
     .line 13
-    const-string v1, "en"
+    const-string v1, "*"
 
     .line 14
     .line 15
