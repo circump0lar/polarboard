@@ -10,5 +10,8 @@
     <Preference android:persistent="false" android:title="@string/APKTOOL_RENAMED_0x7f140c17" android:key="@string/APKTOOL_RENAMED_0x7f140a3e" android:summary="@string/APKTOOL_RENAMED_0x7f140c16">
         <intent android:targetPackage="" android:action="android.intent.action.MAIN" android:targetClass="com.google.android.libraries.social.licenses.LicenseMenuActivity" />
     </Preference>
+    <Preference android:persistent="false" android:title="Sources" android:key="sources">
+        <intent android:action="android.intent.action.VIEW" android:data="https://github.com/circump0lar/polarboard" />
+    </Preference>
     <com.google.android.libraries.inputmethod.settings.widget.ExtendedPreference android:persistent="false" android:focusable="false" android:maxLines="100" android:title="@string/APKTOOL_RENAMED_0x7f140b33" android:selectable="false" android:key="@string/APKTOOL_RENAMED_0x7f140b29" />
 </PreferenceScreen>
