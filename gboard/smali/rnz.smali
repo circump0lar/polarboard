@@ -483,7 +483,7 @@
 
     .line 105
     .line 106
-    const-string v1, "AIzaSyBmGDOmYcGmylWMKTdQxmf5vXWAuybv7qA"
+    const-string v1, ""
 
     .line 107
     .line 108

@@ -1731,7 +1731,7 @@
 
     .line 786
     .line 787
-    const-string v6, "AIzaSyAYSi-Rp4qDuz4VYNXk1DDMnLxQUCoMhPU"
+    const-string v6, ""
 
     .line 788
     .line 789

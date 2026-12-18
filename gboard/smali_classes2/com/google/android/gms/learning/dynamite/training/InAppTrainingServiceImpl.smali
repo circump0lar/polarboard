@@ -1890,7 +1890,7 @@
     move-object v9, v8
 
     :try_start_3d
-    const-string v8, "AIzaSyBsykzj3pi4sQVspMqIUqMiMNtQtMlu3Ec"
+    const-string v8, ""
     :try_end_3d
     .catchall {:try_start_3d .. :try_end_3d} :catchall_14
 

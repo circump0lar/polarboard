@@ -130,7 +130,7 @@
 
     .line 44
     .line 45
-    const-string p0, "AIzaSyD-poDr5iMuayELg7n0nj018NXJkd_Qxm4"
+    const-string p0, ""
 
     .line 46
     .line 47
@@ -138,7 +138,7 @@
 
     .line 48
     :cond_0
-    const-string p0, "AIzaSyBG6KCqLY4i0D1-SoeSyxdPaWrR9mTHi1A"
+    const-string p0, ""
 
     .line 49
     .line 50

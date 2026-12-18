@@ -888,7 +888,7 @@
     .line 406
     .line 407
     .line 408
-    const-string v1, "AIzaSyDUZdHhKbT1Qx65h4Y1oSUogU4IQRWYGPM"
+    const-string v1, ""
 
     .line 409
     .line 410

@@ -28,7 +28,7 @@
 
     iput-object p3, p0, Lvqo;->e:Ljava/lang/Object;
 
-    const-string p1, "AIzaSyDPejeIUWuoRgIrn35eLPSjig2WR8C3jBg"
+    const-string p1, ""
 
     iput-object p1, p0, Lvqo;->d:Ljava/lang/Object;
 

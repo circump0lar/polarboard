@@ -618,7 +618,7 @@
 
     .line 34
     .line 35
-    const-string p0, "AIzaSyDbHU30I-v5OpOJm1-uff09-NJbd6I8InU"
+    const-string p0, ""
 
     .line 36
     .line 37
