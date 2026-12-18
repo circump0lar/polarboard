@@ -184,6 +184,8 @@
 .method public final synthetic b(Luxh;)V
     .locals 7
 
+    return-void
+
     .line 1
     const-string v5, "NativeCrashHandlerImpl.java"
 
