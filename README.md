@@ -5,7 +5,10 @@ Version décompilée de Gboard 18.8.4.1022711984 (arm64-v8a), nettoyée de sa t�
 ## Modifications
 
 - Télémétrie, apprentissage fédéré, Phenotype, AppDoctor, sauvegarde cloud, Daily Ping, agrégation de métriques et rapports de crash neutralisés ou supprimés.
-- Clés API Google retirées des ressources et du code.
+- Clés API Google de télémétrie retirées des ressources et du code ; clés Emoji Kitchen restaurées (expressive stickers et emojify).
+- Emoji Kitchen rétabli : descripteur MDD public gstatic (emoji_kitchen.db v2026082116) et flags d'interface (browse, transition, animation de mix, langues) activés par défaut.
+- Bouton « Sources » ouvrant le dépôt GitHub à la place de « Rate Us » (paramètres et à propos).
+- Identifiants Firebase vidés, références Phenotype/training cache et anciens noms de package nettoyés.
 - Initialiseurs de télémétrie, service de métriques et permissions Google/AI inutiles retirés du manifeste.
 - Bibliothèque native de rapport de crash supprimée.
 - Code mort Phenotype/AppDoctor supprimé.
@@ -28,7 +31,7 @@ Empreinte SHA-256 du certificat de signature : `4e18ab08bbee1e428fdc8c794aab5475
 
 1. Installer l'APK :
    ```sh
-   adb install -r gboard-v18.8.4.2.apk
+   adb install -r gboard-v18.8.4.3.apk
    ```
 2. Activer et choisir le clavier : Paramètres → Système → Langues et saisie → Clavier à l'écran → activer « Polarboard ».
 
