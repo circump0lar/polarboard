@@ -868,19 +868,25 @@
     :cond_0
     move v5, v4
 
-    const v6, 0x7f0b05e0
+    const v6, 0x7f0b05bf
 
     invoke-virtual {v0, v6}, Lcom/google/android/libraries/inputmethod/inputview/InputView;->findViewById(I)Landroid/view/View;
 
     move-result-object v6
 
-    if-eqz v6, :cond_kbpad
+    if-eqz v6, :cond_kbframe
 
-    const/4 p0, 0x0
+    invoke-virtual {v6}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    invoke-virtual {v6, p0, p0, p0, v5}, Landroid/view/View;->setPadding(IIII)V
+    move-result-object p0
 
-    :cond_kbpad
+    if-eqz p0, :cond_kbframe
+
+    iput v5, p0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v6, p0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_kbframe
     invoke-virtual {v0}, Lcom/google/android/libraries/inputmethod/inputview/InputView;->getPaddingBottom()I
 
     .line 50

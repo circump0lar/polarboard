@@ -1438,6 +1438,11 @@
     .line 20
     move-result v1
 
+    if-nez v1, :cond_kbbf
+
+    move v1, v0
+
+    :cond_kbbf
     .line 21
     if-lez v1, :cond_0
 
