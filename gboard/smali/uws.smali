@@ -114,6 +114,9 @@
 
     .line 35
     :cond_0
+    sget-object v0, Lxek;->b:Lwzg;
+    return-object v0
+
     new-instance v0, Landroid/content/Intent;
 
     .line 36
