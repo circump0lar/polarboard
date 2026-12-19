@@ -30,6 +30,8 @@
 
 .field private themeColor:I
 
+.field private themeKey:Ljava/lang/String;
+
 
 # direct methods
 .method public constructor <init>()V
@@ -80,6 +82,14 @@
     return-void
 .end method
 
+.method static synthetic access$500(Lcom/noctyris/polarboard/EnterKeySettingsActivity;)Ljava/lang/String;
+    .locals 0
+
+    iget-object p0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
+
+    return-object p0
+.end method
+
 .method private applySettings()V
     .locals 4
 
@@ -124,7 +134,9 @@
     return-void
 
     :cond_0
-    invoke-static {p0, v0}, Lcom/noctyris/polarboard/EnterKeyColor;->saveManual(Landroid/content/Context;I)V
+    iget-object v1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
+
+    invoke-static {p0, v1, v0}, Lcom/noctyris/polarboard/EnterKeyColor;->saveManual(Landroid/content/Context;Ljava/lang/String;I)V
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -157,13 +169,17 @@
     goto :goto_0
 
     :cond_1
-    const/4 v0, 0x1
+    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
 
-    invoke-static {p0, v0}, Lcom/noctyris/polarboard/EnterKeyColor;->getAutoColor(Landroid/content/Context;Z)I
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Lcom/noctyris/polarboard/EnterKeyColor;->getAutoColor(Landroid/content/Context;Ljava/lang/String;Z)I
 
     move-result v0
 
-    invoke-static {p0}, Lcom/noctyris/polarboard/EnterKeyColor;->saveAuto(Landroid/content/Context;)V
+    iget-object v1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
+
+    invoke-static {p0, v1}, Lcom/noctyris/polarboard/EnterKeyColor;->saveAuto(Landroid/content/Context;Ljava/lang/String;)V
 
     if-eqz v0, :cond_2
 
@@ -509,6 +525,59 @@
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    invoke-virtual {p0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->getIntent()Landroid/content/Intent;
+
+    move-result-object p1
+
+    if-nez p1, :cond_0
+
+    const/4 p1, 0x0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->getIntent()Landroid/content/Intent;
+
+    move-result-object p1
+
+    const-string v0, "polarboard_theme"
+
+    invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    :goto_0
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
+
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
+
+    if-eqz p1, :cond_1
+
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result p1
+
+    if-nez p1, :cond_2
+
+    :cond_1
+    invoke-static {p0}, Lcom/noctyris/polarboard/EnterKeyColor;->getActiveThemeName(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
+
+    :cond_2
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
+
+    if-nez p1, :cond_3
+
+    const-string p1, ""
+
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
+
+    :cond_3
     invoke-static {p0}, Lcom/noctyris/polarboard/EnterKeyColor;->getThemeActionKeyColor(Landroid/content/Context;)I
 
     move-result p1
@@ -517,24 +586,26 @@
 
     iget p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeColor:I
 
-    if-nez p1, :cond_0
+    if-nez p1, :cond_4
 
     const p1, -0xe58c18
 
     iput p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeColor:I
 
-    :cond_0
-    const/4 p1, 0x0
+    :cond_4
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
 
-    invoke-static {p0, p1}, Lcom/noctyris/polarboard/EnterKeyColor;->getAutoColor(Landroid/content/Context;Z)I
+    const/4 v0, 0x0
 
-    move-result v0
+    invoke-static {p0, p1, v0}, Lcom/noctyris/polarboard/EnterKeyColor;->getAutoColor(Landroid/content/Context;Ljava/lang/String;Z)I
 
-    iput v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoColor:I
+    move-result p1
 
-    new-instance v0, Landroid/widget/ScrollView;
+    iput p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoColor:I
 
-    invoke-direct {v0, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+    new-instance p1, Landroid/widget/ScrollView;
+
+    invoke-direct {p1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
     new-instance v1, Landroid/widget/LinearLayout;
 
@@ -568,25 +639,25 @@
 
     invoke-direct {v4, v5, v6}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v0, v1, v4}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p1, v1, v4}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {p0, v0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->setContentView(Landroid/view/View;)V
+    invoke-virtual {p0, p1}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->setContentView(Landroid/view/View;)V
 
-    new-instance v0, Landroid/widget/TextView;
+    new-instance p1, Landroid/widget/TextView;
 
-    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     const-string v4, "Couleur de la touche Entr\u00e9e"
 
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/high16 v4, 0x41c00000    # 24.0f
 
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {p1, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
     sget-object v4, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {p1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     const/4 v4, 0x4
 
@@ -594,27 +665,27 @@
 
     move-result v5
 
-    invoke-direct {p0, p1, v5}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v5}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
-    invoke-virtual {v1, v0, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, p1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v0, Landroid/widget/TextView;
+    new-instance p1, Landroid/widget/TextView;
 
-    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     const-string v5, "Choisissez une couleur assortie \u00e0 l\u2019image de fond du clavier, ou entrez une couleur hexad\u00e9cimale exacte."
 
-    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/high16 v5, 0x41700000    # 15.0f
 
-    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {p1, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
     const v7, 0x3f4ccccd    # 0.8f
 
-    invoke-virtual {v0, v7}, Landroid/widget/TextView;->setAlpha(F)V
+    invoke-virtual {p1, v7}, Landroid/widget/TextView;->setAlpha(F)V
 
     const/16 v7, 0x10
 
@@ -622,47 +693,47 @@
 
     move-result v7
 
-    invoke-direct {p0, p1, v7}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v7}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v7
 
-    invoke-virtual {v1, v0, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, p1, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v0, Landroid/widget/RadioGroup;
+    new-instance p1, Landroid/widget/RadioGroup;
 
-    invoke-direct {v0, p0}, Landroid/widget/RadioGroup;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/RadioGroup;-><init>(Landroid/content/Context;)V
 
-    iput-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
 
-    invoke-virtual {v0, v2}, Landroid/widget/RadioGroup;->setOrientation(I)V
+    invoke-virtual {p1, v2}, Landroid/widget/RadioGroup;->setOrientation(I)V
 
-    new-instance v0, Landroid/widget/RadioButton;
+    new-instance p1, Landroid/widget/RadioButton;
 
-    invoke-direct {v0, p0}, Landroid/widget/RadioButton;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/RadioButton;-><init>(Landroid/content/Context;)V
 
-    iput-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbAuto:Landroid/widget/RadioButton;
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbAuto:Landroid/widget/RadioButton;
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbAuto:Landroid/widget/RadioButton;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbAuto:Landroid/widget/RadioButton;
 
     const/16 v7, 0x3e9
 
-    invoke-virtual {v0, v7}, Landroid/widget/RadioButton;->setId(I)V
+    invoke-virtual {p1, v7}, Landroid/widget/RadioButton;->setId(I)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbAuto:Landroid/widget/RadioButton;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbAuto:Landroid/widget/RadioButton;
 
     const-string v8, "Automatique (d\u2019apr\u00e8s l\u2019image de fond)"
 
-    invoke-virtual {v0, v8}, Landroid/widget/RadioButton;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v8}, Landroid/widget/RadioButton;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbAuto:Landroid/widget/RadioButton;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbAuto:Landroid/widget/RadioButton;
 
     const/high16 v8, 0x41800000    # 16.0f
 
-    invoke-virtual {v0, v8}, Landroid/widget/RadioButton;->setTextSize(F)V
+    invoke-virtual {p1, v8}, Landroid/widget/RadioButton;->setTextSize(F)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
 
     iget-object v9, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbAuto:Landroid/widget/RadioButton;
 
@@ -670,35 +741,35 @@
 
     move-result v10
 
-    invoke-direct {p0, p1, v10}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v10}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v10
 
-    invoke-virtual {v0, v9, v10}, Landroid/widget/RadioGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p1, v9, v10}, Landroid/widget/RadioGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v0, Landroid/widget/RadioButton;
+    new-instance p1, Landroid/widget/RadioButton;
 
-    invoke-direct {v0, p0}, Landroid/widget/RadioButton;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/RadioButton;-><init>(Landroid/content/Context;)V
 
-    iput-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbManual:Landroid/widget/RadioButton;
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbManual:Landroid/widget/RadioButton;
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbManual:Landroid/widget/RadioButton;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbManual:Landroid/widget/RadioButton;
 
     const/16 v9, 0x3ea
 
-    invoke-virtual {v0, v9}, Landroid/widget/RadioButton;->setId(I)V
+    invoke-virtual {p1, v9}, Landroid/widget/RadioButton;->setId(I)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbManual:Landroid/widget/RadioButton;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbManual:Landroid/widget/RadioButton;
 
     const-string v10, "Couleur exacte"
 
-    invoke-virtual {v0, v10}, Landroid/widget/RadioButton;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v10}, Landroid/widget/RadioButton;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbManual:Landroid/widget/RadioButton;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbManual:Landroid/widget/RadioButton;
 
-    invoke-virtual {v0, v8}, Landroid/widget/RadioButton;->setTextSize(F)V
+    invoke-virtual {p1, v8}, Landroid/widget/RadioButton;->setTextSize(F)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
 
     iget-object v10, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->rbManual:Landroid/widget/RadioButton;
 
@@ -706,13 +777,13 @@
 
     move-result v11
 
-    invoke-direct {p0, p1, v11}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v11}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v11
 
-    invoke-virtual {v0, v10, v11}, Landroid/widget/RadioGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p1, v10, v11}, Landroid/widget/RadioGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
 
     const/16 v10, 0x8
 
@@ -720,109 +791,109 @@
 
     move-result v11
 
-    invoke-direct {p0, p1, v11}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v11}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v11
 
-    invoke-virtual {v1, v0, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, p1, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v0, Landroid/widget/TextView;
+    new-instance p1, Landroid/widget/TextView;
 
-    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iput-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoInfo:Landroid/widget/TextView;
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoInfo:Landroid/widget/TextView;
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoInfo:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoInfo:Landroid/widget/TextView;
 
     const/high16 v11, 0x41600000    # 14.0f
 
-    invoke-virtual {v0, v11}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {p1, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoInfo:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoInfo:Landroid/widget/TextView;
 
     const/high16 v12, 0x3f400000    # 0.75f
 
-    invoke-virtual {v0, v12}, Landroid/widget/TextView;->setAlpha(F)V
+    invoke-virtual {p1, v12}, Landroid/widget/TextView;->setAlpha(F)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoInfo:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoInfo:Landroid/widget/TextView;
 
     invoke-direct {p0, v10}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->dp(I)I
 
     move-result v13
 
-    invoke-direct {p0, p1, v13}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v13}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v13
 
-    invoke-virtual {v1, v0, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, p1, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v0, Landroid/widget/TextView;
+    new-instance p1, Landroid/widget/TextView;
 
-    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iput-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->formatHint:Landroid/widget/TextView;
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->formatHint:Landroid/widget/TextView;
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->formatHint:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->formatHint:Landroid/widget/TextView;
 
     const-string v13, "Format hexad\u00e9cimal : #RRGGBB (ex. #E91E63)"
 
-    invoke-virtual {v0, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->formatHint:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->formatHint:Landroid/widget/TextView;
 
-    invoke-virtual {v0, v11}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {p1, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->formatHint:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->formatHint:Landroid/widget/TextView;
 
-    invoke-virtual {v0, v12}, Landroid/widget/TextView;->setAlpha(F)V
+    invoke-virtual {p1, v12}, Landroid/widget/TextView;->setAlpha(F)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->formatHint:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->formatHint:Landroid/widget/TextView;
 
     invoke-direct {p0, v4}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->dp(I)I
 
     move-result v11
 
-    invoke-direct {p0, p1, v11}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v11}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v11
 
-    invoke-virtual {v1, v0, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, p1, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v0, Landroid/widget/EditText;
+    new-instance p1, Landroid/widget/EditText;
 
-    invoke-direct {v0, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    iput-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
     const-string v11, "#E91E63"
 
-    invoke-virtual {v0, v11}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v11}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
-    invoke-virtual {v0, v2}, Landroid/widget/EditText;->setSingleLine(Z)V
+    invoke-virtual {p1, v2}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
     sget-object v11, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 
-    invoke-virtual {v0, v11}, Landroid/widget/EditText;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {p1, v11}, Landroid/widget/EditText;->setTypeface(Landroid/graphics/Typeface;)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
     const/high16 v11, 0x41900000    # 18.0f
 
-    invoke-virtual {v0, v11}, Landroid/widget/EditText;->setTextSize(F)V
+    invoke-virtual {p1, v11}, Landroid/widget/EditText;->setTextSize(F)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
     const/16 v11, 0x1091
 
-    invoke-virtual {v0, v11}, Landroid/widget/EditText;->setInputType(I)V
+    invoke-virtual {p1, v11}, Landroid/widget/EditText;->setInputType(I)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
     new-array v2, v2, [Landroid/text/InputFilter;
 
@@ -832,11 +903,11 @@
 
     invoke-direct {v11, v12}, Landroid/text/InputFilter$LengthFilter;-><init>(I)V
 
-    aput-object v11, v2, p1
+    aput-object v11, v2, v0
 
-    invoke-virtual {v0, v2}, Landroid/widget/EditText;->setFilters([Landroid/text/InputFilter;)V
+    invoke-virtual {p1, v2}, Landroid/widget/EditText;->setFilters([Landroid/text/InputFilter;)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
     const/16 v2, 0xc
 
@@ -858,9 +929,9 @@
 
     move-result v12
 
-    invoke-virtual {v0, v11, v13, v2, v12}, Landroid/widget/EditText;->setPadding(IIII)V
+    invoke-virtual {p1, v11, v13, v2, v12}, Landroid/widget/EditText;->setPadding(IIII)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
     const/4 v2, 0x6
 
@@ -868,27 +939,27 @@
 
     move-result v2
 
-    invoke-direct {p0, p1, v2}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v2}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, p1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v0, Landroid/widget/TextView;
+    new-instance p1, Landroid/widget/TextView;
 
-    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     const-string v2, "Aper\u00e7u"
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {p1, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
     sget-object v2, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    invoke-direct {p0, p1}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->dp(I)I
+    invoke-direct {p0, v0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->dp(I)I
 
     move-result v2
 
@@ -900,25 +971,25 @@
 
     move-result-object v2
 
-    invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, p1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v0, Landroid/widget/LinearLayout;
+    new-instance p1, Landroid/widget/LinearLayout;
 
-    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    iput-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
 
     const/16 v2, 0x11
 
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {p1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
 
     const/16 v11, 0x40
 
@@ -926,37 +997,37 @@
 
     move-result v11
 
-    invoke-virtual {v0, v11}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+    invoke-virtual {p1, v11}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 
-    new-instance v0, Landroid/widget/TextView;
+    new-instance p1, Landroid/widget/TextView;
 
-    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iput-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
+    iput-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
 
     const-string v11, "\u21b5 Entr\u00e9e"
 
-    invoke-virtual {v0, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
 
     const/high16 v11, 0x41a00000    # 20.0f
 
-    invoke-virtual {v0, v11}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {p1, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
 
     sget-object v11, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
-    invoke-virtual {v0, v11}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {p1, v11}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewLabel:Landroid/widget/TextView;
 
@@ -964,41 +1035,41 @@
 
     invoke-direct {v11, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v0, v2, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p1, v2, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
+    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->previewBox:Landroid/widget/LinearLayout;
 
     invoke-direct {p0, v4}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->dp(I)I
 
     move-result v2
 
-    invoke-direct {p0, p1, v2}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v2}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, p1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v0, Landroid/widget/Button;
+    new-instance p1, Landroid/widget/Button;
 
-    invoke-direct {v0, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
     const-string v2, "Appliquer"
 
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v0, p1}, Landroid/widget/Button;->setAllCaps(Z)V
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setAllCaps(Z)V
 
-    invoke-virtual {v0, v8}, Landroid/widget/Button;->setTextSize(F)V
+    invoke-virtual {p1, v8}, Landroid/widget/Button;->setTextSize(F)V
 
     invoke-direct {p0, v3}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->dp(I)I
 
     move-result v2
 
-    invoke-direct {p0, p1, v2}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v2}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, p1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v2, Landroid/widget/Button;
 
@@ -1008,7 +1079,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v2, p1}, Landroid/widget/Button;->setAllCaps(Z)V
+    invoke-virtual {v2, v0}, Landroid/widget/Button;->setAllCaps(Z)V
 
     invoke-virtual {v2, v5}, Landroid/widget/Button;->setTextSize(F)V
 
@@ -1016,99 +1087,103 @@
 
     move-result v3
 
-    invoke-direct {p0, p1, v3}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v0, v3}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->matchWrap(II)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object p1
+    move-result-object v0
 
-    invoke-virtual {v1, v2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {p0}, Lcom/noctyris/polarboard/EnterKeyColor;->getMode(Landroid/content/Context;)Ljava/lang/String;
+    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
 
-    move-result-object p1
+    invoke-static {p0, v0}, Lcom/noctyris/polarboard/EnterKeyColor;->getMode(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-static {p0}, Lcom/noctyris/polarboard/EnterKeyColor;->getManualColor(Landroid/content/Context;)I
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeKey:Ljava/lang/String;
+
+    invoke-static {p0, v1}, Lcom/noctyris/polarboard/EnterKeyColor;->getManualColor(Landroid/content/Context;Ljava/lang/String;)I
 
     move-result v1
 
     iget v3, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoColor:I
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_5
 
     iget v3, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->autoColor:I
 
-    goto :goto_0
+    goto :goto_1
 
-    :cond_1
+    :cond_5
     iget v3, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeColor:I
 
-    :goto_0
+    :goto_1
     const-string v4, "manual"
 
-    invoke-virtual {v4, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result p1
+    move-result v0
 
     iget-object v4, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
 
-    if-eqz p1, :cond_3
+    if-eqz v0, :cond_7
 
     invoke-virtual {v4, v9}, Landroid/widget/RadioGroup;->check(I)V
 
-    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_6
 
-    goto :goto_1
+    goto :goto_2
 
-    :cond_2
+    :cond_6
     iget v1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->themeColor:I
 
-    :goto_1
+    :goto_2
     invoke-static {v1}, Lcom/noctyris/polarboard/EnterKeyColor;->formatColor(I)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-virtual {p1, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_2
+    goto :goto_3
 
-    :cond_3
+    :cond_7
     invoke-virtual {v4, v7}, Landroid/widget/RadioGroup;->check(I)V
 
-    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
     invoke-static {v3}, Lcom/noctyris/polarboard/EnterKeyColor;->formatColor(I)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-virtual {p1, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    :goto_2
+    :goto_3
     invoke-direct {p0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->updateAutoInfo()V
 
     invoke-direct {p0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->updateModeUi()V
 
-    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
+    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->group:Landroid/widget/RadioGroup;
 
     new-instance v1, Lcom/noctyris/polarboard/EnterKeySettingsActivity$1;
 
     invoke-direct {v1, p0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity$1;-><init>(Lcom/noctyris/polarboard/EnterKeySettingsActivity;)V
 
-    invoke-virtual {p1, v1}, Landroid/widget/RadioGroup;->setOnCheckedChangeListener(Landroid/widget/RadioGroup$OnCheckedChangeListener;)V
+    invoke-virtual {v0, v1}, Landroid/widget/RadioGroup;->setOnCheckedChangeListener(Landroid/widget/RadioGroup$OnCheckedChangeListener;)V
 
-    iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
+    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->hexInput:Landroid/widget/EditText;
 
     new-instance v1, Lcom/noctyris/polarboard/EnterKeySettingsActivity$2;
 
     invoke-direct {v1, p0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity$2;-><init>(Lcom/noctyris/polarboard/EnterKeySettingsActivity;)V
 
-    invoke-virtual {p1, v1}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
 
-    new-instance p1, Lcom/noctyris/polarboard/EnterKeySettingsActivity$3;
+    new-instance v0, Lcom/noctyris/polarboard/EnterKeySettingsActivity$3;
 
-    invoke-direct {p1, p0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity$3;-><init>(Lcom/noctyris/polarboard/EnterKeySettingsActivity;)V
+    invoke-direct {v0, p0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity$3;-><init>(Lcom/noctyris/polarboard/EnterKeySettingsActivity;)V
 
-    invoke-virtual {v0, p1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     new-instance p1, Lcom/noctyris/polarboard/EnterKeySettingsActivity$4;
 

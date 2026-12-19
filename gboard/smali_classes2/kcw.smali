@@ -2224,6 +2224,10 @@
     :cond_19
     check-cast p0, Lcom/google/android/apps/inputmethod/libs/theme/builder/ThemeEditorActivity;
 
+    move-object v1, p0
+
+    invoke-static {v1, v0}, Lcom/noctyris/polarboard/EnterKeyColor;->migrateThemeFileForEditor(Landroid/content/Context;Ljava/io/File;)V
+
     .line 992
     .line 993
     iget-object v1, p0, Lcom/google/android/apps/inputmethod/libs/theme/builder/ThemeEditorActivity;->r:Ljava/io/File;

@@ -39,7 +39,13 @@
 
     iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity$4;->this$0:Lcom/noctyris/polarboard/EnterKeySettingsActivity;
 
-    invoke-static {p1}, Lcom/noctyris/polarboard/EnterKeyColor;->clear(Landroid/content/Context;)V
+    iget-object v0, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity$4;->this$0:Lcom/noctyris/polarboard/EnterKeySettingsActivity;
+
+    invoke-static {v0}, Lcom/noctyris/polarboard/EnterKeySettingsActivity;->access$500(Lcom/noctyris/polarboard/EnterKeySettingsActivity;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p1, v0}, Lcom/noctyris/polarboard/EnterKeyColor;->clear(Landroid/content/Context;Ljava/lang/String;)V
 
     iget-object p1, p0, Lcom/noctyris/polarboard/EnterKeySettingsActivity$4;->this$0:Lcom/noctyris/polarboard/EnterKeySettingsActivity;
 
