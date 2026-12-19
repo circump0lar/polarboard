@@ -33,7 +33,7 @@
     .line 5
     .line 6
     .line 7
-    const-string v0, ""
+    const-string v0, "AIzaSyAhYNhZoDknRxX5yNN7qswJQPWYoONigc4"
 
     .line 8
     .line 9

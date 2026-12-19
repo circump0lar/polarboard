@@ -16,7 +16,7 @@
 
     .line 2
     .line 3
-    const-string v1, ""
+    const-string v1, "AIzaSyAyimkuYQYF_FXVALexPuGQctUWRURdCYQ"
 
     .line 4
     .line 5

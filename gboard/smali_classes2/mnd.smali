@@ -27,7 +27,7 @@
 
     .line 7
     .line 8
-    const-string v0, ""
+    const-string v0, "AIzaSyBVISctL4wnC5nctQ1nGYDRD6zybQjKCL8"
 
     .line 9
     .line 10

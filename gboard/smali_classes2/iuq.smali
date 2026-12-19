@@ -446,6 +446,14 @@
 
     .line 192
     :pswitch_2
+    const-string v1, "X-Android-Package"
+    const-string p0, "com.google.android.inputmethod.latin"
+    const-string v2, "X-Android-Cert"
+    const-string v0, "58E1C4133F7441EC3D2C270270A14802DA47BA0E"
+    invoke-static {v2, v0, v1, p0}, Lwzg;->l(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lwzg;
+    move-result-object v5
+    return-object v5
+
     iget-object p0, p0, Liuq;->a:Ljava/lang/Object;
 
     .line 193
