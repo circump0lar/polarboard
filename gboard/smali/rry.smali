@@ -1440,7 +1440,10 @@
     goto :goto_3
 
     .line 116
+
     :cond_5
+    invoke-static {p1}, Lcom/noctyris/polarboard/EnterKeyColor;->applyToView(Landroid/view/View;)V
+
     iget-object p0, p0, Lrry;->g:Lqow;
 
     .line 117

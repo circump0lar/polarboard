@@ -83,6 +83,7 @@
             </intent-filter>
         </activity>
         <meta-data android:name="android.content.APP_RESTRICTIONS" android:resource="@xml/APKTOOL_RENAMED_0x7f170001"/>
+        <activity android:exported="false" android:label="@string/polarboard_enter_key_color" android:name="com.noctyris.polarboard.EnterKeySettingsActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:configChanges="keyboard|keyboardHidden" android:exported="true" android:label="@string/APKTOOL_RENAMED_0x7f140cb4" android:name="com.google.android.apps.inputmethod.latin.preference.SettingsActivity" android:taskAffinity="com.google.android.apps.inputmethod.latin.preference.SettingsActivity" android:theme="@style/APKTOOL_RENAMED_0x7f150454"/>
         <provider android:authorities="com.noctyris.polarboard" android:enabled="false" android:exported="true" android:grantUriPermissions="true" android:multiprocess="false" android:name="com.google.android.apps.inputmethod.latin.preference.SettingsSearchIndexablesProvider" android:permission="android.permission.READ_SEARCH_INDEXABLES">
             <intent-filter>

@@ -5538,4 +5538,6 @@ your writing"</string>
     <string name="APKTOOL_RENAMED_0x7f14171b">W X Y Z</string>
     <string name="APKTOOL_RENAMED_0x7f14171c">Tap a smiley to get stickers</string>
     <string name="polarboard_sources">Sources</string>
+    <string name="polarboard_enter_key_color">Couleur de la touche Entrée</string>
+    <string name="polarboard_enter_key_color_summary">Automatique selon l’image de fond ou couleur exacte</string>
 </resources>

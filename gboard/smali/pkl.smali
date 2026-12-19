@@ -18536,6 +18536,8 @@
     :cond_9
     invoke-super/range {p0 .. p2}, Landroid/inputmethodservice/InputMethodService;->onStartInputView(Landroid/view/inputmethod/EditorInfo;Z)V
 
+    invoke-static {v0}, Lcom/noctyris/polarboard/EnterKeyColor;->refreshInputMethodService(Landroid/inputmethodservice/InputMethodService;)V
+
     .line 430
     .line 431
     .line 432
