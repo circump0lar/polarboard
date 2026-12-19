@@ -76,11 +76,11 @@
 
     .line 24
     .line 25
-    const-string v2, "ro.com.google.ime.expressions"
+    const/4 v2, 0x1
 
     .line 26
     .line 27
-    invoke-static {v0, v2}, Lomm;->p(Ljava/lang/String;Ljava/lang/String;)Lomj;
+    invoke-static {v0, v2}, Lomm;->a(Ljava/lang/String;Z)Lomj;
 
     .line 28
     .line 29
@@ -330,6 +330,8 @@
     .locals 4
 
     .line 1
+    const/4 v0, 0x1
+    return v0
     sget-object v0, Lojr;->c:Lomj;
 
     .line 2
