@@ -664,6 +664,8 @@
     .line 4
     iget-object p0, p0, Lgmw;->e:Landroid/app/Application;
 
+    move-object v2, p0
+
     .line 5
     .line 6
     invoke-virtual {p3}, Lfyx;->g()Ljava/util/Collection;
@@ -680,6 +682,18 @@
     .line 12
     .line 13
     move-result-object p0
+
+    if-nez p0, :cond_fallback_ok
+
+    sget-object p1, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-static {v2, p1, v1}, Lhbq;->a(Landroid/content/Context;Ljava/util/Locale;Ljava/util/Collection;)Lulr;
+
+    move-result-object p0
+
+    if-nez p0, :cond_3
+
+    :cond_fallback_ok
 
     .line 14
     if-eqz p0, :cond_3
@@ -2741,6 +2755,33 @@
     .line 126
     :cond_4
     :goto_2
+    sget-object v5, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    const-string p1, "bundled_emoji"
+
+    invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lfyx;
+
+    invoke-direct {p0, v5, p3, p1}, Lgmw;->g(Ljava/util/Locale;Lgmx;Lfyx;)Ljava/io/File;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_fallback_fail
+
+    iget-object p0, p0, Lgmw;->l:Loce;
+
+    const-string p1, "requested file: status=bundled-fallback, locale=%s, type=%s"
+
+    invoke-virtual {p0, p1, p2, p3}, Loce;->c(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+
+    move-object v1, v5
+
+    goto :goto_3
+
+    :cond_fallback_fail
     iget-object p0, p0, Lgmw;->l:Loce;
 
     .line 127
