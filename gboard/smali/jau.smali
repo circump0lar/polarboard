@@ -335,9 +335,9 @@
 
     .line 133
     .line 134
-    const/4 v2, 0x1
+    const/4 v1, 0x1
 
-    invoke-static {v0, v2}, Lomm;->a(Ljava/lang/String;Z)Lomj;
+    invoke-static {v0, v1}, Lomm;->a(Ljava/lang/String;Z)Lomj;
 
     .line 135
     .line 136
@@ -353,9 +353,9 @@
 
     .line 141
     .line 142
-    const/4 v2, 0x1
+    const/4 v1, 0x1
 
-    invoke-static {v0, v2}, Lomm;->a(Ljava/lang/String;Z)Lomj;
+    invoke-static {v0, v1}, Lomm;->a(Ljava/lang/String;Z)Lomj;
 
     .line 143
     .line 144
@@ -364,6 +364,8 @@
 
     .line 146
     sput-object v0, Ljau;->p:Lomj;
+
+    const/4 v1, 0x0
 
     .line 147
     .line 148
