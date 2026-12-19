@@ -662,11 +662,13 @@
     move-result v1
 
     .line 7
-    if-eq v0, v1, :cond_0
+    if-eqz v1, :cond_0
 
     .line 8
     .line 9
-    invoke-virtual {p1, v0}, Landroid/view/Window;->setNavigationBarColor(I)V
+    const/4 v4, 0x0
+
+    invoke-virtual {p1, v4}, Landroid/view/Window;->setNavigationBarColor(I)V
 
     .line 10
     .line 11
