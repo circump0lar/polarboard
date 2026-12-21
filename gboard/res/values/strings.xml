@@ -5540,4 +5540,8 @@ your writing"</string>
     <string name="polarboard_sources">Sources</string>
     <string name="polarboard_enter_key_color">Couleur de la touche Entrée</string>
     <string name="polarboard_enter_key_color_summary">Automatique selon l’image de fond ou couleur exacte</string>
+    <string name="polarboard_customize_keyboard">Personnaliser le clavier</string>
+    <string name="polarboard_customize_keyboard_summary">Couleurs, forme et encadrement des touches du clavier</string>
+    <string name="polarboard_export_settings">Exporter tous les réglages</string>
+    <string name="polarboard_export_settings_summary">Sauvegarde ZIP de toutes les préférences et des thèmes personnalisés</string>
 </resources>

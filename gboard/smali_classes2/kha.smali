@@ -476,6 +476,11 @@
 
     .line 213
     :goto_3
+    if-eqz p1, :cond_7
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object p2
+    invoke-static {p1, p2}, Lcom/noctyris/polarboard/PolarboardTheme;->attachThemeDetails(Landroid/view/View;Landroid/content/Context;)V
+    :cond_7
     return-object p1
 .end method
 

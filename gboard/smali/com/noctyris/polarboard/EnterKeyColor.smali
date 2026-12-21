@@ -361,6 +361,8 @@
 .method public static applyToView(Landroid/view/View;)V
     .locals 9
 
+    invoke-static {p0}, Lcom/noctyris/polarboard/PolarboardTheme;->applyKeyboardView(Landroid/view/View;)V
+
     if-nez p0, :cond_0
 
     return-void

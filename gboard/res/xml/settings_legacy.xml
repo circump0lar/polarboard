@@ -15,6 +15,12 @@
     <com.google.android.libraries.inputmethod.settings.widget.HeaderPreference android:icon="?APKTOOL_RENAMED_0x7f0401a9" android:persistent="false" android:title="@string/APKTOOL_RENAMED_0x7f140c80" android:key="@string/APKTOOL_RENAMED_0x7f140a74" />
     <com.google.android.libraries.inputmethod.settings.widget.HeaderPreference android:icon="?APKTOOL_RENAMED_0x7f0401a1" android:persistent="false" android:title="@string/APKTOOL_RENAMED_0x7f140c46" android:key="@string/APKTOOL_RENAMED_0x7f140a72" android:fragment="com.google.android.apps.inputmethod.latin.preference.PrivacySettingsFragment" />
     <com.google.android.libraries.inputmethod.settings.widget.HeaderPreference android:icon="@drawable/APKTOOL_RENAMED_0x7f080468" android:persistent="false" android:title="@string/APKTOOL_RENAMED_0x7f140cb8" android:key="@string/APKTOOL_RENAMED_0x7f140a78" android:fragment="com.google.android.apps.inputmethod.libs.autotranslate.AutoTranslatePreferenceFragment" />
+    <Preference android:icon="?APKTOOL_RENAMED_0x7f0401b3" android:persistent="false" android:title="@string/polarboard_customize_keyboard" android:summary="@string/polarboard_customize_keyboard_summary" android:key="polarboard_customize_keyboard">
+        <intent android:targetPackage="com.noctyris.polarboard" android:targetClass="com.noctyris.polarboard.PolarboardThemeActivity" />
+    </Preference>
+    <Preference android:icon="?APKTOOL_RENAMED_0x7f0401b3" android:persistent="false" android:title="@string/polarboard_export_settings" android:summary="@string/polarboard_export_settings_summary" android:key="polarboard_export">
+        <intent android:targetPackage="com.noctyris.polarboard" android:targetClass="com.noctyris.polarboard.PolarboardExportActivity" />
+    </Preference>
     <Preference android:icon="?APKTOOL_RENAMED_0x7f0401b3" android:persistent="false" android:title="@string/polarboard_sources" android:key="sources">
         <intent android:action="android.intent.action.VIEW" android:data="https://github.com/circump0lar/polarboard" />
     </Preference>
